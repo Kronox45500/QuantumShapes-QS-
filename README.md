@@ -16,13 +16,25 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 - 70 niveaux répartis en 8 chapitres, avec trois pièces supplémentaires (feuille, anneau, éclat), puis un mode libre, et 5 familles d'améliorations.
 - Étoiles à gagner : commandes bonus, 40 succès et une boutique de décorations (noyau, tapis, table).
 - Recettes : clic sur n'importe quelle forme pour voir sa fabrication étape par étape.
-- Inventaire avec barre rapide (1 à 0, F, G) et favoris.
+- Inventaire avec barre rapide (1 à 0, F, G) et favoris, rangé par catégories (Transport, Aiguillage, Stockage…), triable et filtrable.
+- Formes des niveaux propres à chaque monde : jamais deux fois la même, même en mode libre.
 - Puces : enregistrer un montage et le recopier dans tous les mondes.
 - Outils Effacer (zone), Déplacer, copier / couper / coller, vitesse du temps de l'arrêt à ×5.
 - Guide des machines avec une démonstration animée de chacune.
 - Qualité des effets adaptative, sauvegarde automatique toutes les 30 secondes et écran de secours en cas d'erreur.
 - Dix emplacements de mondes, difficultés (Détendu, Classique, Exigeant, Créatif), éditeur d'emblème, import et export de sauvegardes.
 - Tutoriel, statistiques, musée des formes, tableau des mélanges de couleurs.
+
+## Extensions
+
+Quatre extensions sont incluses dans le jeu, **chiffrées** (AES-256-GCM, clé dérivée du code par PBKDF2) : sans leur code d'activation, leur contenu est illisible, même en lisant le code source. Chacune ajoute une pièce, quatre machines et une campagne de 30 niveaux en 3 chapitres :
+
+- **Temps** : rouage, écho, rembobineur, vieillisseur, accélérateur.
+- **Gravité** : planète, effondreur, orbiteur, lévitateur, compresseur.
+- **Chimie** : goutte, transmutateur, réacteur, distillateur, dissolveur.
+- **Électricité** : éclair, dynamo, pylône, soudeur, inducteur (réseau électrique).
+
+Menu principal → Extensions → entrer le code. Puis créer un monde et choisir l'extension dans « Contenu ».
 
 ## Commandes principales
 
