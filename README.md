@@ -34,7 +34,7 @@ Quatre extensions sont incluses dans le jeu, **chiffrées** (AES-256-GCM, clé d
 - **Chimie** : goutte, transmutateur, réacteur, distillateur, dissolveur.
 - **Électricité** : éclair, dynamo, pylône, soudeur, inducteur (réseau électrique).
 
-Menu principal → Extensions → entrer le code. Puis créer un monde et choisir l'extension dans « Contenu ».
+Menu principal → Extensions → « Acheter » (paiement Stripe, voir `INSTALL-LWS.md`) ou entrer un code. Puis créer un monde et choisir l'extension dans « Contenu ».
 
 ## Commandes principales
 
