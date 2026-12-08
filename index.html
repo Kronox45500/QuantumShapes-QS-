@@ -212,7 +212,7 @@ body.menu #menu{display:block}
 </svg>
    <button class="btn main stamp" id="mTuto">Tutoriel</button>
   </header>
-  <nav class="mtabs"><button class="tab" id="mStat"><span class="ti">01</span>Statistiques</button><button class="tab" id="mGuide"><span class="ti">02</span>Guide des machines</button><button class="tab" id="mDlc"><span class="ti">03</span>Extensions</button><button class="tab" id="mSet"><span class="ti">04</span>Paramètres</button></nav>
+  <nav class="mtabs"><button class="tab" id="mStat"><span class="ti">01</span>Statistiques</button><button class="tab" id="mGuide"><span class="ti">02</span>Guide des machines</button><button class="tab" id="mDlc"><span class="ti">03</span>Extensions</button><button class="tab" id="mCat"><span class="ti">04</span>Catalogue de puces</button><button class="tab" id="mSet"><span class="ti">05</span>Paramètres</button></nav>
   <section class="panel ms">
    <div class="mbar"><h2>Tes mondes</h2><button class="btn" id="mImp">Importer une sauvegarde</button></div>
    <div id="slots"></div>
@@ -462,7 +462,7 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
 /* Onglets du classeur */
 .mtabs{display:flex;gap:4px;padding:0 0 0 26px;position:relative;z-index:1;flex-wrap:wrap}
 .tab{font:400 17px var(--cut);color:#4a3520;border:0;cursor:pointer;padding:9px 18px 8px;border-radius:10px 14px 0 0/12px 14px 0 0;background:#d9bf8b var(--grain);box-shadow:inset 0 -3px 0 rgba(80,55,25,.15);margin-bottom:-2px;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .15s;transform-origin:50% 100%}
-.tab:nth-child(2){background-color:#cfe0c4}.tab:nth-child(3){background-color:#c9d6e6}.tab:nth-child(4){background-color:#e8cfc4}
+.tab:nth-child(2){background-color:#cfe0c4}.tab:nth-child(3){background-color:#c9d6e6}.tab:nth-child(4){background-color:#efe0a8}.tab:nth-child(5){background-color:#e8cfc4}
 .tab:hover{transform:translateY(-4px)}
 .tab .ti{font:700 10px var(--type);letter-spacing:.1em;opacity:.55;margin-right:6px}
 .ms{background:#ecd8a8 var(--grain);border-radius:4px 14px 6px 10px;box-shadow:0 0 0 1px rgba(110,80,40,.22),4px 6px 0 var(--kraft2);padding:20px 20px 22px}
@@ -631,6 +631,22 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
 .btn.go{display:inline-flex;font:400 17px var(--cut)}.col .btn.go{margin-top:12px;justify-content:center}
 .col .tg{justify-content:space-between}
 .col .tg::after{display:none}
+/* catalogue de puces */
+#catm .card{background-color:#f7f0dc}
+.catno{font:700 11px var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--tomato);border:2px solid currentColor;padding:2px 8px;transform:rotate(-3deg);border-radius:3px}
+.cats h3{font:700 12px var(--type);letter-spacing:.18em;text-transform:uppercase;color:var(--bp);margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+.cats h3::after{content:"";flex:1;border-top:1.5px dashed rgba(44,90,133,.35)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.pcard{position:relative;background:#fffdf6;box-shadow:0 0 0 1px rgba(110,85,55,.18),3px 4px 0 #dcc9a3;border-radius:2px;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.pcard:nth-child(odd){transform:rotate(-.5deg)}.pcard:nth-child(even){transform:rotate(.4deg)}.pcard:hover{transform:translateY(-3px) rotate(0)}
+.pcard img{display:block;width:calc(100% - 16px);margin:8px 8px 0;aspect-ratio:8/5;object-fit:cover;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pcard .ref{position:absolute;top:14px;left:-6px;font:700 11px var(--type);background:var(--ink);color:var(--paper);padding:2px 8px;letter-spacing:.08em;transform:rotate(-4deg)}
+.pcard .bd{padding:10px 12px 12px;display:grid;gap:6px;flex:1;align-content:start}
+.pcard b{font:400 23px/1.05 var(--hand);color:#1f2f6e}
+.pcard p{margin:0;font-size:15.5px;line-height:1.3}
+.pcard .io{font:700 11px var(--type);color:var(--pencil);letter-spacing:.02em}
+.pcard .ft{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:0 12px 12px;flex-wrap:wrap}
+.pcard .got{font:400 17px var(--hand);color:var(--teal)}
 </style>
 <div class="modal" id="lvm"><div class="card panel">
   <canvas id="lvShape" width="240" height="240"></canvas>
@@ -725,6 +741,11 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
   <p class="small" id="dlcMsg" style="margin:10px 0 0;min-height:1.4em"></p>
   <div class="row"><button class="btn" data-close>Fermer <kbd>Échap</kbd></button></div>
 </div></div>
+<div class="modal" id="catm"><div class="card panel" style="width:min(1020px,100%);text-align:left;align-self:start;margin-top:max(16px,4vh)">
+  <div class="ihead"><h2>Catalogue de puces</h2><span class="catno">Édition n°1</span><button class="btn" id="catAll" style="margin-left:auto">Tout ajouter</button><button class="btn" data-close>Fermer</button></div>
+  <p class="small" style="margin:0">Des montages prêts à poser, testés à l'atelier. Ajoute-les à tes puces, puis pose-les avec V. Avant de poser, R les fait tourner.</p>
+  <div class="cats" id="catList"></div>
+</div></div>
 <div class="modal" id="im"><div class="card panel wide">
   <h2>Importer</h2>
   <p>Colle un code de sauvegarde, ou choisis un fichier texte qui le contient.</p>
@@ -761,7 +782,7 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
   <div class="row" style="margin-top:14px"><button class="btn main" data-close>Fermer</button></div>
 </div></div>
 <div class="modal" id="chm"><div class="card panel" style="width:min(960px,100%);text-align:left;align-self:start;margin-top:max(16px,4vh)">
-  <div class="ihead"><h2>Puces</h2><input id="chSearch" placeholder="Chercher une puce…" autocomplete="off"><button class="btn main" id="chNew">Nouvelle puce</button><button class="btn" id="chImp">Importer</button><button class="btn" data-close>Fermer <kbd>V</kbd></button></div>
+  <div class="ihead"><h2>Puces</h2><input id="chSearch" placeholder="Chercher une puce…" autocomplete="off"><button class="btn main" id="chNew">Nouvelle puce</button><button class="btn" id="chCat">Catalogue</button><button class="btn" id="chImp">Importer</button><button class="btn" data-close>Fermer <kbd>V</kbd></button></div>
   <p class="small" style="margin:0 0 12px">Tes montages enregistrés. Ils te suivent d'un monde à l'autre, dès que leurs machines sont débloquées.</p>
   <div class="chgrid" id="chGrid"></div>
 </div></div>
@@ -1212,7 +1233,7 @@ function give(it,x,y,d,ov){const t=at(x,y);if(!t)return false;
     case 'hub':return accHub(t,it);
     case 'warehouse':{if(d===(t.rot+2)%4||t.total>=WHCAP)return false;t.store[it.k]=(t.store[it.k]||0)+1;t.total++;GLB.stored=(GLB.stored||0)+1;if(t.anims.length<20)t.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:x+.5,ey:y+.5,t:0});if(whOpen===t)whDirty=true;return true}
     case 'trash':if(t.anims.length<30)t.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:t.x+.5,ey:t.y+.5,t:0});return true;
-    case 'merger':{if(d===(t.rot+2)%4||t.item||!fairOK(t,(d+2)%4))return false;t.req[(d+2)%4]=-9;t.last=(d+2)%4;it.p=0;it.d=d;setOff(it,t.x+.5-DX[d]*.5,t.y+.5-DY[d]*.5);t.item=it;return true}
+    case 'merger':{if(d===(t.rot+2)%4)return false;const fo=fairOK(t,(d+2)%4);if(t.item||!fo)return false;t.req[(d+2)%4]=-9;t.last=(d+2)%4;it.p=0;it.d=d;setOff(it,t.x+.5-DX[d]*.5,t.y+.5-DY[d]*.5);t.item=it;return true}
     case 'splitter':case 'sorter':case 'portal':case 'catapult':{if(d!==t.rot||t.item||(t.type==='portal'&&t.mode!=='in'))return false;it.p=0;setOff(it,t.x+.5-DX[t.rot]*.5,t.y+.5-DY[t.rot]*.5);t.item=it;return true}
     case 'silo':{if(d!==t.rot||t.n>=300||(t.n>0&&t.key!==it.k))return false;t.key=it.k;t.n++;if(t.anims.length<10)t.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:t.x+.5,ey:t.y+.5,t:0});return true}
     case 'tunnel':{if(t.mode!=='in'||d!==t.rot)return false;const q=t.q,l=q[q.length-1];let p=Math.max(0,ov||0);if(l){if(l.p<SP)return false;p=Math.min(p,l.p-SP)}
@@ -1911,7 +1932,7 @@ function movingEnts(){if(!moving||!curChip)return[];return curChip.ents.map(([t,
 function openChipForm(){const c=editChip||pendingChip;$('#chcT').textContent=editChip?'Modifier la puce':'Nouvelle puce';$('#chcImg').src=c.img;$('#chcName').value=editChip?editChip.name:'Puce '+(CHIPS.length+1);$('#chcDesc').value=editChip?editChip.desc||'':'';
   chipCol=editChip?editChip.col||CHCOL[0]:CHCOL[0];$('#chcSize').textContent=c.w+' × '+c.h+' cases · '+c.n+' machine'+(c.n>1?'s':'');needsHTML($('#chcNeeds'),c.needs);buildChipCol();openM($('#chc'))}
 function buildChipCol(){const el=$('#chcCol');el.innerHTML='';for(const col of CHCOL){const b=document.createElement('button');b.className=col===chipCol?'on':'';b.setAttribute('aria-label','Couleur');b.innerHTML=`<i style="background:${col}"></i>`;b.onclick=()=>{chipCol=col;buildChipCol()};el.appendChild(b)}}
-function needsHTML(el,needs){el.innerHTML='';for(const t of needs){if(!DEF[realType(t)]){const sp=document.createElement('span');sp.className='small';sp.textContent='Machine d\'extension';el.appendChild(sp);continue}const ic=cachedIcon(t,60);ic.title=INFO[t][0]+(unlocked.has(t)?'':' (verrouillé)');if(!unlocked.has(t))ic.classList.add('lk');el.appendChild(ic)}}
+function needsHTML(el,needs,free){el.innerHTML='';for(const t of needs){if(!DEF[realType(t)]){const sp=document.createElement('span');sp.className='small';sp.textContent='Machine d\'extension';el.appendChild(sp);continue}const ic=cachedIcon(t,60);const lk=!free&&!unlocked.has(t);ic.title=INFO[t][0]+(lk?' (verrouillé)':'');if(lk)ic.classList.add('lk');el.appendChild(ic)}}
 $('#chcGo').onclick=()=>{const name=$('#chcName').value.trim()||'Puce sans nom',desc=$('#chcDesc').value.trim();
   if(editChip){Object.assign(editChip,{name,desc,col:chipCol})}else{CHIPS.unshift(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,desc,col:chipCol,created:Date.now()},pendingChip))}
   if(saveChips()){closeModal();toast(editChip?'Puce modifiée':'Puce « '+name+' » enregistrée');snd(880,.15,'triangle',.04,1.5);if(!editChip&&playing){curChip=CHIPS[0];tool='chip';rotSel=0;buildBar()}}editChip=null};
@@ -1933,6 +1954,57 @@ $('#chSearch').oninput=renderChips;
 $('#chNew').onclick=()=>{if(!playing){toast('Ouvre un monde pour créer une puce');return}closeModal();tool='chipsel';buildBar();toast('Glisse un rectangle autour des machines à enregistrer')};
 $('#chImp').onclick=()=>{$('#chiT').value='';$('#chiMsg').textContent='';openM($('#chi'))};
 $('#chiGo').onclick=()=>{try{let s=$('#chiT').value.trim();if(s.startsWith('FFC1:'))s=s.slice(5);const c=JSON.parse(b64d(s));if(!Array.isArray(c.ents)||!c.needs)throw 0;c.id=Date.now().toString(36);c.name=String(c.name||'Puce importée').slice(0,40);c.desc=String(c.desc||'').slice(0,300);CHIPS.unshift(c);saveChips();toast('Puce importée');openChips()}catch(e){$('#chiMsg').textContent='Ce code ne ressemble pas à une puce valide.'}};
+/* ---------- catalogue de puces toutes faites ---------- */
+/* [outil, x, y, rotation (0 haut, 1 droite, 2 bas, 3 gauche), réglage, sortie de tunnel] — tout circule de bas en haut */
+const BL=(x,y0,y1,r=0,t='belt')=>{const a=[];if(r===0||r===2)for(let y=y0;y>=y1;y--)a.push([t,x,y,r]);else for(let k=0;k<=Math.abs(y1-y0);k++)a.push([t,x,y0+(y1>y0?k:-k),r]);return a};
+const ROW=(y,x0,x1,r)=>{const a=[];const st=x1>=x0?1:-1;for(let x=x0;x!==x1+st;x+=st)a.push(['belt',x,y,r]);return a};
+const PRE=[
+ {cat:'Découpe',id:'p01',name:'Moitié gauche',col:'#ec6b5b',io:'1 entrée · 1 sortie',desc:'Coupe la forme et ne garde que la moitié gauche. La droite part à la corbeille.',
+  ents:[...BL(0,2,1),['cutter',0,0,0],['trash',1,-1,0],...BL(0,-1,-2)]},
+ {cat:'Découpe',id:'p02',name:'Moitié droite',col:'#ec6b5b',io:'1 entrée · 1 sortie',desc:'Coupe la forme et ne garde que la moitié droite. La gauche part à la corbeille.',
+  ents:[...BL(0,2,1),['cutter',0,0,0],['trash',0,-1,0],...BL(1,-1,-2)]},
+ {cat:'Découpe',id:'p03',name:'Quart en haut à droite',col:'#ec6b5b',io:'1 entrée · 1 sortie',desc:'Isole le quart en haut à droite de la forme, remis à sa place. Deux découpes et deux rotations, déjà réglées.',
+  ents:[...BL(0,7,6),['cutter',0,5,0],['trash',0,4,0],['belt',1,4,0],['rotator',1,3,0,0],['cutter',1,2,0],['trash',1,1,0],['belt',2,1,0],['rotator',2,0,0,1],...BL(2,-1,-2)]},
+ {cat:'Découpe',id:'p04',name:'Demi-tour',col:'#55aee0',io:'1 entrée · 1 sortie',desc:'Un rotateur déjà réglé sur le demi-tour.',
+  ents:[...BL(0,2,1),['rotator',0,0,0,2],...BL(0,-1,-2)]},
+ {cat:'Couleurs et assemblage',id:'p05',name:'Peinture en ligne',col:'#f2c230',io:'2 entrées (forme à gauche, couleur à droite) · 1 sortie',desc:'Le peintre avec ses deux arrivées et sa sortie, prêt à brancher.',
+  ents:[...BL(0,2,1),...BL(1,2,1),['painter',0,0,0],...BL(0,-1,-2)]},
+ {cat:'Couleurs et assemblage',id:'p06',name:'Mélange de couleurs',col:'#86cc72',io:'2 entrées de couleur · 1 sortie',desc:'Deux couleurs entrent, leur mélange sort : rouge + vert = jaune, etc.',
+  ents:[...BL(0,2,1),...BL(1,2,1),['mixer',0,0,0],...BL(0,-1,-2)]},
+ {cat:'Couleurs et assemblage',id:'p07',name:'Empilage en ligne',col:'#a487dc',io:'2 entrées (dessous à gauche, dessus à droite) · 1 sortie',desc:'L\'empileur avec ses deux arrivées : la forme de droite se pose sur celle de gauche.',
+  ents:[...BL(0,2,1),...BL(1,2,1),['stacker',0,0,0],...BL(0,-1,-2)]},
+ {cat:'Logistique',id:'p08',name:'Collecteur 5 voies',col:'#7fc6a8',io:'5 entrées · 1 sortie rapide',desc:'Réunit cinq convoyeurs en un seul convoyeur rapide, à tour de rôle. Idéal devant le noyau.',
+  ents:[...BL(0,3,2),['merger',0,1,0],...ROW(1,-2,-1,1),...ROW(1,2,1,3),['merger',0,0,0],...ROW(0,-2,-1,1),...ROW(0,2,1,3),...BL(0,-1,-3,0,'fastbelt')]},
+ {cat:'Logistique',id:'p09',name:'Distributeur 3 voies',col:'#a9bac6',io:'1 entrée · 3 sorties',desc:'Partage un flux en trois, à parts égales : tout droit, à gauche et à droite.',
+  ents:[...BL(0,2,1),['splitter',0,0,0],...BL(0,-1,-2),...ROW(0,-1,-2,3),...ROW(0,1,2,1)]},
+ {cat:'Logistique',id:'p10',name:'Croisement',col:'#9a958a',io:'2 flux qui se croisent sans se mélanger',desc:'Un tunnel fait passer le flux vertical sous le flux horizontal.',
+  ents:[...BL(0,3,2),['tunnel',0,1,0],['tunnel',0,-1,0,0,1],...BL(0,-2,-3),...ROW(0,-2,2,1)]},
+ {cat:'Logistique',id:'p11',name:'Filtre à formes',col:'#ee9fbd',io:'1 entrée · 1 sortie',desc:'Le trieur retient la première forme reçue : seules les identiques passent, le reste part à la corbeille. T sur le trieur pour le faire oublier.',
+  ents:[...BL(0,2,1),['sorter',0,0,0],['trash',1,0,0],...BL(0,-1,-2)]},
+ {cat:'Logistique',id:'p12',name:'Réservoir',col:'#b6b184',io:'1 entrée · 1 sortie',desc:'Un silo au milieu d\'une ligne : il amortit les à-coups de production (300 formes identiques au plus).',
+  ents:[...BL(0,2,1),['silo',0,0,0],...BL(0,-1,-2)]},
+ {cat:'Quantique',id:'p13',name:'Superposition en ligne',col:'#c766a8',io:'2 entrées · 1 sortie',desc:'Deux formes entrent, un état superposé sort.',
+  ents:[...BL(0,2,1),...BL(1,2,1),['superposer',0,0,0],...BL(0,-1,-2)]},
+ {cat:'Quantique',id:'p14',name:'Mesure en ligne',col:'#dd8ac8',io:'1 entrée · 2 sorties',desc:'L\'observateur sépare un état superposé : un état sort à gauche, l\'autre à droite.',
+  ents:[...BL(0,2,1),['observer',0,0,0],...BL(0,-1,-2),...BL(1,-1,-2)]}];
+const preCache=new Map();
+function preBuild(p){let c=preCache.get(p.id);if(c)return c;const O=20000,list=[];
+  for(const[t,x,y,r,v,m]of p.ents){const e=mk(t,x+O,y+O,r);e.born=-9;if(e.type!=='belt')e.v=v||0;if(m)e.mode='out';list.push(e)}
+  for(const e of list)for(const[x,y]of e.tiles)grid.set(K(x,y),e);
+  try{for(const e of list)if(e.type==='belt')beltShape(e);var d=chipData(list),img=chipThumb(list,d.minx,d.miny,d.maxx,d.maxy)}
+  finally{for(const e of list)for(const[x,y]of e.tiles)if(grid.get(K(x,y))===e)grid.delete(K(x,y))}
+  c={name:p.name,desc:p.desc,col:p.col,w:d.w,h:d.h,n:d.n,needs:d.needs,ents:d.ents,img,pre:p.id};preCache.set(p.id,c);return c}
+const preHas=p=>CHIPS.some(c=>c.pre===p.id);
+function preAdd(p,quiet){if(preHas(p))return false;CHIPS.unshift(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now()},JSON.parse(JSON.stringify(preBuild(p)))));if(!quiet){saveChips();toast('« '+p.name+' » ajoutée à tes puces');snd(880,.12,'triangle',.04,1.5)}return true}
+function openCat(){renderCat();openM($('#catm'))}
+function renderCat(){const el=$('#catList');el.innerHTML='';let cat='',g=null;
+  PRE.forEach((p,i)=>{if(p.cat!==cat){cat=p.cat;el.insertAdjacentHTML('beforeend','<h3>'+esc(cat)+'</h3>');g=document.createElement('div');g.className='cgrid';el.appendChild(g)}
+    const c=preBuild(p),has=preHas(p),d=document.createElement('div');d.className='pcard';
+    d.innerHTML=`<span class="ref">Réf. P-${String(i+1).padStart(2,'0')}</span><img alt="" src="${c.img}"><div class="bd"><b>${esc(p.name)}</b><p>${esc(p.desc)}</p><span class="io">${esc(p.io)} · ${c.w} × ${c.h} cases</span><div class="needs"></div></div><div class="ft">${has?'<span class="got">✓ Dans tes puces</span>':'<button class="btn main">Ajouter à mes puces</button>'}</div>`;
+    needsHTML(d.querySelector('.needs'),c.needs,!playing);const b=d.querySelector('.ft .btn');if(b)b.onclick=()=>{preAdd(p);renderCat()};g.appendChild(d)});
+  $('#catAll').disabled=PRE.every(preHas)}
+$('#catAll').onclick=()=>{let n=0;for(const p of PRE)if(preAdd(p,true))n++;if(n){saveChips();toast(n+' puce'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à ta bibliothèque');snd(880,.12,'triangle',.04,1.5)}renderCat()};
+$('#chCat').onclick=openCat;$('#mCat').onclick=openCat;
 let planCache=null;
 function chipPlan(c,cx,cy,r){const key=c.id+','+cx+','+cy+','+r+','+ents.length;if(planCache&&planCache.key===key)return planCache.pl;
   const pl=c.ents.map(([t,dx,dy,rot,v,m,ch,ex])=>{let x=dx,y=dy;for(let i=0;i<r;i++){const u=x;x=-y;y=u}const R2=(rot+r)%4,X=cx+x,Y=cy+y;

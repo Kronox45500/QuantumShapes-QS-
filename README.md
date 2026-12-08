@@ -19,6 +19,7 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 - Inventaire avec barre rapide (1 à 0, F, G) et favoris, rangé par catégories (Transport, Aiguillage, Stockage…), triable et filtrable.
 - Formes des niveaux propres à chaque monde : jamais deux fois la même, même en mode libre.
 - Puces : enregistrer un montage et le recopier dans tous les mondes.
+- Catalogue de puces : 14 montages tout faits et testés (découpe, peinture, collecteur 5 voies, croisement, filtre…) à ajouter en un clic.
 - Outils Effacer (zone), Déplacer, copier / couper / coller, vitesse du temps de l'arrêt à ×5.
 - Guide des machines avec une démonstration animée de chacune.
 - Qualité des effets adaptative, sauvegarde automatique toutes les 30 secondes et écran de secours en cas d'erreur.
