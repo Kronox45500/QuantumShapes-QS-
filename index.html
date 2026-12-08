@@ -90,6 +90,7 @@ body.tuto #goal{top:auto;bottom:118px}
   <button class="btn" id="bSpd">Vitesse ×1</button>
   <button class="btn" id="bCol">Couleurs <kbd>C</kbd></button>
   <button class="btn hide" id="bUp">Améliorations <kbd>U</kbd></button>
+  <button class="btn" id="bGuide">Guide <kbd>J</kbd></button>
   <button class="btn" id="bHelp">Aide <kbd>H</kbd></button>
   <button class="btn" id="bMenu"><img id="wIcon" alt="">Menu <kbd>Échap</kbd></button>
 </div>
@@ -99,6 +100,7 @@ body.tuto #goal{top:auto;bottom:118px}
 
 <style>
 #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100vw - 16px);z-index:3}
+#dock{pointer-events:none}#barw{pointer-events:auto}
 #barw{display:flex;align-items:stretch;gap:8px;max-width:100%}
 #bar{display:flex;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none}
 .slot{flex:none;width:60px;height:70px;border-radius:12px;border:3px solid var(--ink);background:#f1e6cc;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1.4),background .12s;padding:0;box-shadow:0 3px 0 var(--ink)}
@@ -149,7 +151,7 @@ body.menu #menu{display:block}
 </style>
 <div id="menu">
  <div class="mw">
-  <header class="mh"><canvas id="logo" width="208" height="208"></canvas><div class="grow"><h1>QuantumShapes</h1><p>Usine de formes en carton, avec un soupçon de physique quantique.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mStat" style="min-height:50px">Statistiques</button><button class="btn" id="mSet" style="min-height:50px">Paramètres</button><button class="btn main" id="mTuto" style="font-size:18px;min-height:50px">Tutoriel</button></div></header>
+  <header class="mh"><canvas id="logo" width="208" height="208"></canvas><div class="grow"><h1>QuantumShapes</h1><p>Usine de formes en carton, avec un soupçon de physique quantique.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mStat" style="min-height:50px">Statistiques</button><button class="btn" id="mGuide" style="min-height:50px">Guide des machines</button><button class="btn" id="mSet" style="min-height:50px">Paramètres</button><button class="btn main" id="mTuto" style="font-size:18px;min-height:50px">Tutoriel</button></div></header>
   <section class="panel ms">
    <div class="mbar"><h2>Tes mondes</h2><button class="btn" id="mImp">Importer une sauvegarde</button></div>
    <div id="slots"></div>
@@ -216,6 +218,19 @@ input{-webkit-user-select:text;user-select:text}
 .chc p{margin:0;font-size:13.5px}.chc .meta{font-size:12.5px;color:var(--mute);font-weight:800}
 .needs{display:flex;flex-wrap:wrap;gap:4px}.needs canvas{width:30px;height:30px;border-radius:8px;background:#f1e6cc;border:2px solid var(--ink)}.needs canvas.lk{opacity:.35;border-color:var(--tomato);border-style:dashed}
 .chc .acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}.chc .acts .btn{min-height:36px;font-size:14px;padding:0 10px}
+/* guide */
+#gd .card{overflow:hidden;display:flex;flex-direction:column}.gdw{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;height:min(680px,calc(100vh - 130px));min-height:0}.gdl,.gdd{min-height:0}
+.gdl{overflow:auto;display:grid;gap:4px;align-content:start;padding:2px 6px 2px 2px}
+.gdl h4{margin:8px 0 2px;font:400 15px 'Lilita One';color:var(--mute)}
+.gdl button{display:flex;align-items:center;gap:8px;border:2px solid transparent;background:none;border-radius:10px;padding:3px 8px;cursor:pointer;font-weight:800;text-align:left}
+.gdl button canvas{width:32px;height:32px;flex:none}.gdl button:hover{background:#fff7e0}.gdl button.on{background:var(--sun);border-color:var(--ink)}.gdl button.lk{opacity:.5}
+.gdd{overflow:auto;padding-right:4px}.gdh{display:flex;gap:12px;align-items:center}.gdh canvas{width:56px;height:56px}.gdh h3{margin:0;font-size:28px}
+.chip{display:inline-block;font:900 12px Nunito;border:2px solid var(--ink);border-radius:8px;padding:1px 8px;background:#f1e6cc;margin-top:4px}.chip.lk{background:#ffd9cf}
+.gdemo{margin:12px 0 8px;background:#e8dcc3;border:3px solid var(--ink);border-radius:14px;overflow:hidden}#gdDemo{display:block;width:100%;height:270px}
+.geq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:400 22px 'Lilita One';margin-bottom:8px}.geq img{width:46px;height:46px;background:#fff;border:2px solid var(--ink);border-radius:10px}.geq small{font:800 13px Nunito;color:var(--mute)}
+.gdd p{margin:0 0 8px;font-size:15px}.gdp{font-size:14px!important;color:var(--mute)}.gdtip{background:#fff7e0;border:2px dashed var(--ink);border-radius:10px;padding:6px 10px}
+.icard .gq{position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:400 14px 'Lilita One';cursor:pointer;padding:0}
+@media (max-width:720px){#gd .card{overflow:auto}.gdw{grid-template-columns:minmax(0,1fr);height:auto}.gdl{display:flex;overflow-x:auto}.gdl h4{display:none}.gdl button span{display:none}}
 /* inventaire */
 #inv .card{width:min(900px,100%);text-align:left;padding:18px;align-self:start;margin-top:max(16px,4vh);max-height:calc(100vh - 190px)}
 body.inv #dock{z-index:7}
@@ -265,13 +280,14 @@ body.inv #dock{z-index:7}
     <b>Caméra</b><span>Glisser, ZQSD ou WASD pour bouger, molette pour zoomer, B pour revenir au noyau.</span>
     <b>R · T · P</b><span>Tourner · changer le sens du rotateur (ou faire oublier un trieur survolé) · pipette.</span>
     <b>I · C</b><span>Détails de la mission · tableau des mélanges de couleurs.</span>
+    <b>Copier · couper · coller</b><span>Ctrl + C (ou Maj + M) copie une zone, Ctrl + X la coupe (comme M), Ctrl + V colle à nouveau le dernier contenu. Pendant un déplacement, C le transforme en copie.</span>
     <b>M · Déplacer</b><span>Glisse un rectangle autour de machines : elles te suivent, R les tourne, un clic les repose. Clic droit ou Échap les remet où elles étaient.</span>
     <b>V · Puces</b><span>Enregistre un morceau d'usine (une puce) et recopie-le où tu veux, dans tous tes mondes. Les pattes vertes des machines sont les entrées, les orange les sorties.</span>
     <b>− et +</b><span>Ralentir ou accélérer le temps, de l'arrêt complet à ×5.</span>
     <b>Formes</b><span>Quatre quarts, jusqu'à quatre couches. Le découpeur sépare gauche et droite, l'empileur pose la forme de droite sur celle de gauche, le dépileur fait l'inverse.</span>
     <b class="q">Quantique</b><span>Le superposeur fusionne deux formes en un état qui oscille ; toute machine agit sur les deux états à la fois ; l'observateur les sépare ; le duplicateur copie une forme contre un qubit.</span>
   </div>
-  <div class="row"><button class="btn main" data-close>Compris</button></div>
+  <div class="row"><button class="btn" id="hGuide">Guide des machines</button><button class="btn main" data-close>Compris</button></div>
 </div></div>
 <div class="modal" id="pm"><div class="card panel" style="width:min(420px,100%)">
   <img id="pIcon" alt="" style="width:88px;height:88px">
@@ -382,6 +398,15 @@ body.inv #dock{z-index:7}
     <button class="btn" id="crPage">Recharger toute la page</button>
   </div>
   <details style="text-align:left;margin-top:14px"><summary style="cursor:pointer;font-weight:900">Détails de l'erreur</summary><pre id="crErr" style="white-space:pre-wrap;font-size:12px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;max-height:160px;overflow:auto;-webkit-user-select:text;user-select:text"></pre><button class="btn" id="crCopy" style="margin-top:6px">Copier l'erreur</button></details>
+</div></div>
+<div class="modal" id="gd"><div class="card panel" style="width:min(1040px,100%);text-align:left;padding:18px">
+  <div class="ihead"><h2>Guide des machines</h2><button class="btn" data-close>Fermer <kbd>J</kbd></button></div>
+  <div class="gdw"><nav class="gdl" id="gdList"></nav>
+    <article class="gdd"><div class="gdh"><canvas id="gdIc" width="112" height="112"></canvas><div><h3 id="gdN"></h3><span class="chip" id="gdC"></span> <span class="chip lk hide" id="gdL"></span></div></div>
+      <div class="gdemo"><canvas id="gdDemo"></canvas></div>
+      <div class="geq" id="gdEq"></div>
+      <p id="gdT"></p><p id="gdP" class="gdp"></p><p id="gdTip" class="gdtip"></p>
+    </article></div>
 </div></div>
 <div class="modal" id="ask"><div class="card panel">
   <canvas id="askC" width="200" height="200" style="width:100px;height:100px"></canvas>
@@ -498,9 +523,9 @@ const DEF={belt:{w:1},extractor:{w:1},
   mirror:{w:1,ins:'s',outs:1,time:.6,cat:'proc'},inverter:{w:1,ins:'s',outs:1,time:.7,cat:'proc'},
   painter:{w:2,ins:'sc',outs:1,time:1,cat:'paint'},mixer:{w:2,ins:'cc',outs:1,time:1,cat:'paint'},negative:{w:1,ins:'a',outs:1,time:.8,cat:'paint'},stripper:{w:1,ins:'s',outs:1,time:.6,cat:'paint'},
   superposer:{w:2,ins:'kk',outs:1,time:1.3,cat:'quant'},observer:{w:2,ins:'u',outs:2,time:.9,cat:'quant'},cloner:{w:2,ins:'sq',outs:2,time:1.6,cat:'quant'},
-  splitter:{w:1},sorter:{w:1},tunnel:{w:1},catapult:{w:1},portal:{w:1},silo:{w:1},trash:{w:1},hub:{w:4}};
+  splitter:{w:1},merger:{w:1},sorter:{w:1},tunnel:{w:1},catapult:{w:1},portal:{w:1},silo:{w:1},trash:{w:1},hub:{w:4}};
 const BODY={belt:'#6e5c4a',fastbelt:'#e08a3a',extractor:'#f0a640',cutter:'#ec6b5b',rotator:'#55aee0',stacker:'#a487dc',unstacker:'#c3a3ec',mirror:'#5fcac4',inverter:'#86cdef',painter:'#f2c230',mixer:'#86cc72',negative:'#5c5a7e',stripper:'#d6c3a0',
-  splitter:'#a9bac6',sorter:'#ee9fbd',tunnel:'#9a958a',catapult:'#d98a48',portal:'#8463c2',silo:'#b6b184',trash:'#e0604f',superposer:'#c766a8',observer:'#dd8ac8',cloner:'#9a66d8',hub:'#f4b63f',erase:'#ef5b3c'};
+  splitter:'#a9bac6',merger:'#7fc6a8',sorter:'#ee9fbd',tunnel:'#9a958a',catapult:'#d98a48',portal:'#8463c2',silo:'#b6b184',trash:'#e0604f',superposer:'#c766a8',observer:'#dd8ac8',cloner:'#9a66d8',hub:'#f4b63f',erase:'#ef5b3c'};
 const INFO={belt:['Convoyeur','Transporte les formes. Maintiens et glisse pour tracer.'],fastbelt:['Convoyeur rapide','Presque deux fois plus rapide. Se trace comme un convoyeur.'],
   extractor:['Extracteur','À poser sur un gisement : produit la ressource en continu.'],
   cutter:['Découpeur','Coupe la forme : moitié gauche à gauche, moitié droite à droite.'],rotator:['Rotateur','Tourne la forme d\'un quart de tour. T change le sens.'],
@@ -508,13 +533,13 @@ const INFO={belt:['Convoyeur','Transporte les formes. Maintiens et glisse pour t
   mirror:['Miroir','Retourne la forme de gauche à droite. Les moulins changent de sens.'],inverter:['Inverseur','Retourne l\'ordre des couches : le dessus passe dessous.'],
   painter:['Peintre','Peint la forme (entrée gauche) avec la couleur (entrée droite).'],mixer:['Mélangeur','Mélange deux couleurs : rouge + vert = jaune, etc.'],
   negative:['Négatif','Donne la couleur complémentaire : rouge ↔ cyan, vert ↔ violet, bleu ↔ jaune, blanc ↔ brut.'],stripper:['Décapant','Enlève toute la peinture d\'une forme.'],
-  splitter:['Répartiteur','Répartit le flux vers l\'avant, la gauche et la droite.'],sorter:['Trieur','Retient la première forme reçue : les identiques filent tout droit, les autres sortent à droite. T sur un trieur l\'oublie.'],
+  merger:['Fusionneur','Réunit jusqu\'à trois entrées (arrière, gauche, droite) en une seule sortie, chacune son tour.'],splitter:['Répartiteur','Répartit le flux vers l\'avant, la gauche et la droite.'],sorter:['Trieur','Retient la première forme reçue : les identiques filent tout droit, les autres sortent à droite. T sur un trieur l\'oublie.'],
   tunnel:['Tunnel','Passe sous 4 cases au plus. Pose l\'entrée, puis la sortie plus loin.'],catapult:['Catapulte','Lance les formes par-dessus tout, jusqu\'à 7 cases devant, sur la première machine qui peut les recevoir.'],
   portal:['Portail','Téléporte vers son portail jumeau, à n\'importe quelle distance. Pose l\'émetteur, puis le récepteur.'],silo:['Silo','Stocke jusqu\'à 300 exemplaires d\'une même forme et les relâche dès que la sortie est libre.'],
   trash:['Corbeille','Détruit tout ce qui y entre, de tous les côtés.'],
   superposer:['Superposeur','Fusionne deux formes classiques en un état superposé qui oscille entre les deux.'],observer:['Observateur','Mesure un état superposé : un état sort à gauche, l\'autre à droite.'],
   cloner:['Duplicateur','Consomme un qubit (entrée droite) pour copier la forme (entrée gauche) en deux.'],erase:['Effacer','Clic pour une machine, glisser pour effacer toute une zone.']};
-const CATS=[['log','Logistique',['belt','fastbelt','splitter','sorter','tunnel','catapult','portal','silo','trash']],['prod','Extraction',['extractor']],['shape','Formes',['cutter','rotator','stacker','unstacker','mirror','inverter']],['color','Couleurs',['painter','mixer','negative','stripper']],['quant','Quantique',['superposer','observer','cloner']]];
+const CATS=[['log','Logistique',['belt','fastbelt','merger','splitter','sorter','tunnel','catapult','portal','silo','trash']],['prod','Extraction',['extractor']],['shape','Formes',['cutter','rotator','stacker','unstacker','mirror','inverter']],['color','Couleurs',['painter','mixer','negative','stripper']],['quant','Quantique',['superposer','observer','cloner']]];
 const ALL=CATS.flatMap(c=>c[2]);
 const QT=new Set(['portal','superposer','observer','cloner']);
 const HK=['1','2','3','4','5','6','7','8','9','0','F','G'],HKC=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','KeyF','KeyG'];
@@ -580,6 +605,7 @@ function mk(tool,x,y,rot){const type=realType(tool),D=DEF[type],e={type,x,y,rot,
   if(type==='belt'){e.items=[];e.ent=(rot+2)%4;e.fast=tool==='fastbelt'}
   else if(D.ins){e.inb=[...D.ins].map(()=>null);e.outb=Array(D.outs).fill(null);e.t=0;e.busy=false;e.anims=[];e.v=0}
   else if(type==='extractor'){e.res=resAt(x,y);e.t=Math.random()*.6;e.outb=null;e.spin=0}
+  else if(type==='merger'){e.item=null}
   else if(type==='splitter'||type==='sorter'){e.item=null;e.rr=0;e.filter=null}
   else if(type==='tunnel'){e.q=[];e.mode='in'}
   else if(type==='portal'){e.item=null;e.mode='in';e.ch=0;e.cd=0;e.flash=0}
@@ -606,11 +632,12 @@ function feeds(e,x,y,d){const r=e.rot;
   switch(e.type){
     case 'belt':case 'extractor':case 'silo':return d===r&&e.x+DX[r]===x&&e.y+DY[r]===y;
     case 'tunnel':case 'portal':return e.mode==='out'&&d===r&&e.x+DX[r]===x&&e.y+DY[r]===y;
+    case 'merger':return d===r&&e.x+DX[r]===x&&e.y+DY[r]===y;
     case 'splitter':return (d===r||d===(r+1)%4||d===(r+3)%4)&&e.x+DX[d]===x&&e.y+DY[d]===y;
     case 'sorter':return (d===r||d===(r+1)%4)&&e.x+DX[d]===x&&e.y+DY[d]===y;
     case 'hub':case 'trash':case 'catapult':return false;
     default:if(d!==r||!DEF[e.type].outs)return false;for(let k=0;k<DEF[e.type].outs;k++){const[tx,ty]=e.tiles[k];if(tx+DX[r]===x&&ty+DY[r]===y)return true}return false}}
-function canAcc(t,x,y,d){if(!t)return false;switch(t.type){case 'belt':return d!==(t.rot+2)%4;case 'hub':case 'trash':return true;case 'splitter':case 'sorter':case 'catapult':case 'silo':return d===t.rot;case 'tunnel':case 'portal':return t.mode==='in'&&d===t.rot;case 'extractor':return false;
+function canAcc(t,x,y,d){if(!t)return false;switch(t.type){case 'belt':case 'merger':return d!==(t.rot+2)%4;case 'hub':case 'trash':return true;case 'splitter':case 'sorter':case 'catapult':case 'silo':return d===t.rot;case 'tunnel':case 'portal':return t.mode==='in'&&d===t.rot;case 'extractor':return false;
   default:{if(d!==t.rot)return false;const ins=DEF[t.type].ins;for(let k=0;k<ins.length;k++){const[tx,ty]=t.tiles[k];if(tx===x&&ty===y)return true}return false}}}
 function fedFrom(x,y,d){const n=at(x-DX[d],y-DY[d]);return !!(n&&feeds(n,x,y,d))}
 function conn(e){const r=e.rot,D=DEF[e.type];e.cin=[];e.cout=[];
@@ -618,6 +645,7 @@ function conn(e){const r=e.rot,D=DEF[e.type];e.cin=[];e.cout=[];
   if(e.type==='hub'){e.hcon=new Set();for(const[tx,ty]of e.tiles)for(let d=0;d<4;d++){const n=at(tx+DX[d],ty+DY[d]);if(n&&n!==e&&feeds(n,tx,ty,(d+2)%4))e.hcon.add(K(tx,ty)*4+d)}return}
   if(e.type==='trash'){for(let d=0;d<4;d++)e.cin[d]=fedFrom(e.x,e.y,(d+2)%4);return}
   if(D.ins){for(let k=0;k<D.ins.length;k++)e.cin[k]=fedFrom(e.tiles[k][0],e.tiles[k][1],r);for(let k=0;k<D.outs;k++)e.cout[k]=out(e.tiles[k][0],e.tiles[k][1],r);return}
+  if(e.type==='merger'){e.cin=[r,(r+1)%4,(r+3)%4].map(d=>fedFrom(e.x,e.y,d));e.cout[0]=out(e.x,e.y,r);return}
   if(e.type==='splitter'){e.cin[0]=fedFrom(e.x,e.y,r);e.cout=[r,(r+3)%4,(r+1)%4].map(d=>out(e.x,e.y,d));return}
   if(e.type==='sorter'){e.cin[0]=fedFrom(e.x,e.y,r);e.cout=[out(e.x,e.y,r),out(e.x,e.y,(r+1)%4)];return}
   if(e.type==='catapult'){e.cin[0]=fedFrom(e.x,e.y,r);e.tgt=null;for(let k=2;k<=7;k++){const tx=e.x+DX[r]*k,ty=e.y+DY[r]*k,o=at(tx,ty);if(o&&canAcc(o,tx,ty,r)){e.tgt={x:tx,y:ty,k};break}}e.cout[0]=!!e.tgt;return}
@@ -659,16 +687,21 @@ function give(it,x,y,d,ov){const t=at(x,y);if(!t)return false;
     case 'belt':return accBelt(t,it,d,ov);
     case 'hub':return accHub(t,it);
     case 'trash':if(t.anims.length<30)t.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:t.x+.5,ey:t.y+.5,t:0});return true;
+    case 'merger':{if(d===(t.rot+2)%4||t.item||!fairOK(t,(d+2)%4))return false;t.req[(d+2)%4]=-9;t.last=(d+2)%4;it.p=0;it.d=d;setOff(it,t.x+.5-DX[d]*.5,t.y+.5-DY[d]*.5);t.item=it;return true}
     case 'splitter':case 'sorter':case 'portal':case 'catapult':{if(d!==t.rot||t.item||(t.type==='portal'&&t.mode!=='in'))return false;it.p=0;setOff(it,t.x+.5-DX[t.rot]*.5,t.y+.5-DY[t.rot]*.5);t.item=it;return true}
     case 'silo':{if(d!==t.rot||t.n>=300||(t.n>0&&t.key!==it.k))return false;t.key=it.k;t.n++;if(t.anims.length<10)t.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:t.x+.5,ey:t.y+.5,t:0});return true}
     case 'tunnel':{if(t.mode!=='in'||d!==t.rot)return false;const q=t.q,l=q[q.length-1];let p=Math.max(0,ov||0);if(l){if(l.p<SP)return false;p=Math.min(p,l.p-SP)}
       it.p=p;setOff(it,t.x+.5+DX[d]*(p-.5),t.y+.5+DY[d]*(p-.5));q.push(it);return true}
     case 'extractor':return false;
     default:return accProc(t,it,d,x,y)}}
+function fairOK(b,e){const now=ST;if(!b.req){b.req=[-9,-9,-9,-9];b.since=[0,0,0,0]}
+  if(now-b.req[e]>=.2)b.since[e]=now;b.req[e]=now;
+  for(let s=0;s<4;s++){if(s===e||now-b.req[s]>=.2)continue;if(b.last===e||b.since[s]<b.since[e])return false}return true}
 function accBelt(b,it,d,ov){const r=b.rot;if(d===(r+2)%4)return false;const e=(d+2)%4;let p;
+  if(!fairOK(b,e))return false;
   if(e===b.ent){const l=b.items[b.items.length-1];p=Math.max(0,ov||0);if(l){if(l.p<SP-1e-6)return false;p=Math.min(p,l.p-SP)}b.items.push(it)}
-  else{for(const o of b.items)if(Math.abs(o.p-.5)<SP-1e-6)return false;p=.5;let i=0;while(i<b.items.length&&b.items[i].p>p)i++;b.items.splice(i,0,it)}
-  it.p=p;beltPos(b,p,TMP);setOff(it,TMP[0],TMP[1]);return true}
+  else{p=-1;for(const q of[.5,.42,.58,.34,.66]){if(b.items.every(o=>Math.abs(o.p-q)>=SP-1e-6)){p=q;break}}if(p<0)return false;let i=0;while(i<b.items.length&&b.items[i].p>p)i++;b.items.splice(i,0,it)}
+  b.req[e]=-9;b.last=e;it.p=p;beltPos(b,p,TMP);setOff(it,TMP[0],TMP[1]);return true}
 function accProc(e,it,d,x,y){if(d!==e.rot)return false;const ins=DEF[e.type].ins;
   for(let k=0;k<ins.length;k++){const[tx,ty]=e.tiles[k];if(tx===x&&ty===y){const f=ins[k],kd=kindOf(it.k);if(e.inb[k]||!(f==='s'?(kd==='k'||kd==='u'):f==='a'?kd!=='q':f===kd))return false;
     e.inb[k]=it.k;e.anims.push({k:it.k,sx:it.sx,sy:it.sy,ex:tx+.5,ey:ty+.5,t:0});return true}}return false}
@@ -690,6 +723,7 @@ function updOther(e,dt,adv,dec){const r=e.rot;
   switch(e.type){
     case 'extractor':if(e.outb&&pushOut(e,e.outb,e.x,e.y))e.outb=null;
       if(!e.outb){e.t+=dt*mult('extract')/1.3;e.spin+=dt*mult('extract')*5;if(e.t>=1){e.t-=1;e.outb=e.res;note(e.res)}}break;
+    case 'merger':{const it=e.item;if(!it)break;it.ox*=dec;it.oy*=dec;it.p=Math.min(.5,it.p+adv);if(it.p>=.5){it.sx=e.x+.5+it.ox;it.sy=e.y+.5+it.oy;if(give(it,e.x+DX[r],e.y+DY[r],r,0))e.item=null}break}
     case 'splitter':case 'sorter':{const it=e.item;if(!it)break;it.ox*=dec;it.oy*=dec;it.p=Math.min(.5,it.p+adv);
       if(it.p>=.5){it.sx=e.x+.5+it.ox;it.sy=e.y+.5+it.oy;
         if(e.type==='sorter'){if(!e.filter)e.filter=it.k;const d=it.k===e.filter?r:(r+1)%4;if(give(it,e.x+DX[d],e.y+DY[d],d,0))e.item=null}
@@ -755,6 +789,7 @@ function block(c,bx,by,bw,bh,z,col,glow){const i=z*.07,r=z*.2,d=z*.12,lw=Math.ma
 function L2S(e,lx,ly,z,ox,oy){let x=lx,y=ly;for(let i=0;i<e.rot;i++){const t=x;x=-y;y=t}return [(e.x+.5)*z+ox+x,(e.y+.5)*z+oy+y]}
 function ports(e){const r=e.rot,L=[],D=DEF[e.type];const I=(x,y,d)=>L.push({x,y,d,o:0}),O=(x,y,d)=>L.push({x,y,d,o:1});
   switch(e.type){case 'belt':case 'hub':break;case 'extractor':O(e.x,e.y,r);break;
+    case 'merger':I(e.x,e.y,r);I(e.x,e.y,(r+1)%4);I(e.x,e.y,(r+3)%4);O(e.x,e.y,r);break;
     case 'splitter':I(e.x,e.y,r);O(e.x,e.y,r);O(e.x,e.y,(r+3)%4);O(e.x,e.y,(r+1)%4);break;
     case 'sorter':I(e.x,e.y,r);O(e.x,e.y,r);O(e.x,e.y,(r+1)%4);break;
     case 'tunnel':case 'portal':if(e.mode==='out')O(e.x,e.y,r);else I(e.x,e.y,r);break;
@@ -823,6 +858,7 @@ function drawB(c,e,z,ox,oy,tm,ghost){
     case 'observer':{c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.moveTo(mid-z*.3,-z*.06);c.quadraticCurveTo(mid,-z*.34,mid+z*.3,-z*.06);c.quadraticCurveTo(mid,z*.2,mid-z*.3,-z*.06);c.fill();c.lineWidth=z*.05;c.stroke();
       const blink=(tm%3.2)<.12?.15:1;c.fillStyle=INK;c.beginPath();c.ellipse(mid+Math.sin(tm*1.3)*z*.06,-z*.06,z*.08,z*.08*blink,0,0,TAU);c.fill();break}
     case 'cloner':{c.fillStyle='#fff';rr(c,mid-z*.3,-z*.28,z*.3,z*.3,z*.06);c.fill();c.stroke();rr(c,mid,-z*.16,z*.3,z*.3,z*.06);c.fill();c.stroke();portDot(c,'q',mid,-z*.13,z);break}
+    case 'merger':{arrowGlyph(c,z,0,INK);for(const sd of[1,-1]){c.save();c.translate(sd*z*.2,0);arrowGlyph(c,z*.55,-sd*PI/2,INK);c.restore()}c.save();c.translate(0,z*.2);arrowGlyph(c,z*.55,0,INK);c.restore();c.fillStyle='#fff';c.beginPath();c.arc(0,-z*.02,z*.08,0,TAU);c.fill();c.lineWidth=z*.04;c.stroke();break}
     case 'splitter':{arrowGlyph(c,z,0,INK);arrowGlyph(c,z,PI/2,INK);arrowGlyph(c,z,-PI/2,INK);c.fillStyle='#fff';c.beginPath();c.arc(0,-z*.02,z*.08,0,TAU);c.fill();c.lineWidth=z*.04;c.stroke();break}
     case 'sorter':{arrowGlyph(c,z,0,INK);arrowGlyph(c,z,PI/2,'rgba(43,33,24,.5)');c.fillStyle='#fff';rr(c,-z*.2,-z*.06,z*.4,z*.24,z*.05);c.fill();c.lineWidth=z*.04;c.stroke();break}
     case 'tunnel':{c.fillStyle='#1d1610';c.beginPath();c.moveTo(-z*.26,z*.12);c.lineTo(-z*.26,-z*.08);c.arc(0,-z*.08,z*.26,PI,0);c.lineTo(z*.26,z*.12);c.closePath();c.fill();c.lineWidth=z*.05;c.stroke();arrowGlyph(c,z*.7,e.mode==='in'?PI:0,e.mode==='in'?'rgba(255,255,255,.5)':'#fff');break}
@@ -852,6 +888,7 @@ function drawB(c,e,z,ox,oy,tm,ghost){
       else if(e.type==='mirror'){c.save();c.translate(mx,my);const s=Math.cos(ea*PI);c.scale(Math.abs(s)<.05?.05:Math.abs(s),1);shpAny(c,ea<.5?e.cur[0]:e.res[0],0,0,S*1.1);c.restore()}
       else{const bump=1+Math.sin(ea*PI)*.15;shpAny(c,e.cur[0],mx,my,S*1.1*bump,1-ea);shpAny(c,e.res[0],mx,my,S*1.1*bump,ea)}}
     for(let k=0;k<e.outb.length;k++)if(e.outb[k]){const[qx,qy]=L2S(e,k*z,-z*.5,z,ox,oy);shpAny(c,e.outb[k],qx,qy,S)}}
+  if(e.type==='merger'&&e.item){const it=e.item,dd2=it.d===undefined?e.rot:it.d;shpAny(c,it.k,(e.x+.5-DX[dd2]*(.5-it.p)+it.ox)*z+ox,(e.y+.5-DY[dd2]*(.5-it.p)+it.oy)*z+oy-lift2*it.p*2,S)}
   if((e.type==='splitter'||e.type==='sorter'||e.type==='catapult')&&e.item){const it=e.item;shpAny(c,it.k,(e.x+.5-DX[e.rot]*(.5-it.p)+it.ox)*z+ox,(e.y+.5-DY[e.rot]*(.5-it.p)+it.oy)*z+oy-lift2*it.p*2,S)}
   if(e.type==='portal'&&e.item){const it=e.item,r=e.rot;if(e.mode==='in'){const s=1-Math.max(0,(it.p-.25)/.25)*.85;c.save();const px=(e.x+.5-DX[r]*(.5-it.p)+it.ox)*z+ox,py=(e.y+.5-DY[r]*(.5-it.p)+it.oy)*z+oy;c.translate(px,py);c.rotate((1-s)*4);shpAny(c,it.k,0,0,S*s,s);c.restore()}
     else{const s=.15+.85*Math.min(1,(it.p-.5)/.25);shpAny(c,it.k,(e.x+.5+DX[r]*(it.p-.5))*z+ox,(e.y+.5+DY[r]*(it.p-.5))*z+oy,S*s,Math.min(1,s+.2))}}
@@ -932,10 +969,10 @@ function render(){const z=cam.z,ox=W/2-cam.x*z,oy=H/2-cam.y*z;frame++;
     if(e.type==='catapult'&&e.tgt){ctx.save();ctx.strokeStyle='rgba(217,138,72,.8)';ctx.setLineDash([z*.1,z*.1]);ctx.lineWidth=Math.max(2,z*.05);ctx.beginPath();const ax=(e.x+.5)*z+ox,ay=(e.y+.5)*z+oy,bx=(e.tgt.x+.5)*z+ox,by=(e.tgt.y+.5)*z+oy;ctx.moveTo(ax,ay);ctx.quadraticCurveTo((ax+bx)/2,(ay+by)/2-e.tgt.k*z*.5,bx,by);ctx.stroke();ctx.restore()}}
   for(const b of beams){const a=1-b.t;ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(43,33,24,${a*.8})`;ctx.lineWidth=z*.16*a+2;ctx.beginPath();ctx.moveTo(b.x0*z+ox,b.y0*z+oy);ctx.lineTo(b.x1*z+ox,b.y1*z+oy);ctx.stroke();ctx.strokeStyle=`rgba(246,166,220,${a})`;ctx.lineWidth=z*.1*a;ctx.stroke();ctx.restore()}
   drawFlights(ctx,visO.filter(e=>e.type==='catapult'),z,ox,oy);
-  if(rect){const a=Math.min(rect.x0,rect.x1),b=Math.min(rect.y0,rect.y1),w=Math.abs(rect.x1-rect.x0)+1,h=Math.abs(rect.y1-rect.y0)+1;const rc=rect.kind==='chip'?'#1fa39a':rect.kind==='move'?'#3a7fd5':'#ef5b3c';ctx.fillStyle=rect.kind==='move'?'rgba(58,127,213,.16)':rect.kind==='chip'?'rgba(31,163,154,.16)':'rgba(239,91,60,.16)';ctx.fillRect(a*z+ox,b*z+oy,w*z,h*z);ctx.save();ctx.strokeStyle=rc;ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-T*30;ctx.strokeRect(a*z+ox,b*z+oy,w*z,h*z);ctx.restore();
+  if(rect){const a=Math.min(rect.x0,rect.x1),b=Math.min(rect.y0,rect.y1),w=Math.abs(rect.x1-rect.x0)+1,h=Math.abs(rect.y1-rect.y0)+1;const rc=rect.kind==='chip'||rect.kind==='copy'?'#1fa39a':rect.kind==='move'?'#3a7fd5':'#ef5b3c';ctx.fillStyle=rect.kind==='move'?'rgba(58,127,213,.16)':rect.kind==='chip'||rect.kind==='copy'?'rgba(31,163,154,.16)':'rgba(239,91,60,.16)';ctx.fillRect(a*z+ox,b*z+oy,w*z,h*z);ctx.save();ctx.strokeStyle=rc;ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-T*30;ctx.strokeRect(a*z+ox,b*z+oy,w*z,h*z);ctx.restore();
     const n=rectEnts().length;ctx.font="400 16px 'Lilita One',sans-serif";ctx.textAlign='left';ctx.textBaseline='bottom';const lbl=n+' machine'+(n>1?'s':'');const tw=ctx.measureText(lbl).width;ctx.fillStyle=rc;rr(ctx,a*z+ox,b*z+oy-30,tw+20,26,8);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(lbl,a*z+ox+10,b*z+oy-9)}
-  else if(playing&&ptr.in&&mode!=='pan'&&(tool==='chip'||tool==='move')&&curChip)drawChipGhost(z,ox,oy);
-  else if(playing&&ptr.in&&mode!=='pan'&&tool==='movesel'){ctx.strokeStyle='#3a7fd5';ctx.lineWidth=3;rr(ctx,ptr.tx*z+ox+1,ptr.ty*z+oy+1,z-2,z-2,z*.2);ctx.stroke()}
+  else if(playing&&ptr.in&&mode!=='pan'&&(tool==='chip'||tool==='move'||tool==='paste')&&curChip)drawChipGhost(z,ox,oy);
+  else if(playing&&ptr.in&&mode!=='pan'&&(tool==='movesel'||tool==='copysel')){ctx.strokeStyle=tool==='copysel'?'#1fa39a':'#3a7fd5';ctx.lineWidth=3;rr(ctx,ptr.tx*z+ox+1,ptr.ty*z+oy+1,z-2,z-2,z*.2);ctx.stroke()}
   else if(playing&&ptr.in&&mode!=='pan'&&tool==='chipsel'){ctx.strokeStyle='#1fa39a';ctx.lineWidth=3;rr(ctx,ptr.tx*z+ox+1,ptr.ty*z+oy+1,z-2,z-2,z*.2);ctx.stroke()}
   else if(mode==='belt'&&bpath&&isBelt(tool))drawBeltPlan(z,ox,oy);
   else if(playing&&ptr.in&&mode!=='pan'){const tx=ptr.tx,ty=ptr.ty;const hv=!tool&&at(tx,ty);if(hv&&hv.type!=='belt'&&hv.type!=='hub')bigArrows(ctx,hv,z,ox,oy);
@@ -996,12 +1033,16 @@ cv.addEventListener('pointerdown',e=>{if(!playing)return;try{cv.setPointerCaptur
   if(e.button===0&&tool==='erase'){mode='rect';rect={x0:ptr.tx,y0:ptr.ty,x1:ptr.tx,y1:ptr.ty};return}
   if(e.button===0&&tool==='chipsel'){mode='rect';rect={x0:ptr.tx,y0:ptr.ty,x1:ptr.tx,y1:ptr.ty,kind:'chip'};return}
   if(e.button===0&&tool==='chip'){pasteChip();return}
+  if(e.button===0&&tool==='copysel'){mode='rect';rect={x0:ptr.tx,y0:ptr.ty,x1:ptr.tx,y1:ptr.ty,kind:'copy'};return}
+  if(e.button===0&&tool==='paste'){pasteChip();return}
+  if(e.button===2&&tool==='paste'){tool=null;curChip=null;buildBar();return}
   if(e.button===0&&tool==='movesel'){mode='rect';rect={x0:ptr.tx,y0:ptr.ty,x1:ptr.tx,y1:ptr.ty,kind:'move'};return}
   if(e.button===0&&tool==='move'){pasteChip();return}
-  if(e.button===0&&isBelt(tool)){mode='belt';bpath=[[ptr.tx,ptr.ty]];snd(560,.04,'triangle',.02);return}
+  if(e.button===0&&isBelt(tool)){mode='place';last=[ptr.tx,ptr.ty];dragSet=new Set();const ex=at(ptr.tx,ptr.ty);
+    if(!ex){doPlace(ptr.tx,ptr.ty,rotSel,true);dragSet.add(K(ptr.tx,ptr.ty))}else if(ex.type==='belt'&&(ex.out===false||realType(tool)==='belt'&&ex.fast!==(tool==='fastbelt'))){dragSet.add(K(ptr.tx,ptr.ty));if(ex.fast!==(tool==='fastbelt')){ex.fast=tool==='fastbelt';dirty=true}}return}
   if(e.button===0&&tool){mode='place';last=[ptr.tx,ptr.ty];doPlace(ptr.tx,ptr.ty,rotSel,true)}});
 cv.addEventListener('mousedown',e=>{if(e.button===2&&mode==='belt'){bpath=null;mode=null;snd(240,.1,'triangle',.03,.6);toast('Tracé annulé')}});
-let bpath=null,bpLast=0;
+let bpath=null,bpLast=0,dragSet=new Set();
 const dirTo=(a,b)=>b[0]>a[0]?1:b[0]<a[0]?3:b[1]>a[1]?2:0;
 function updPath(shift){if(!bpath)return;const cur=[ptr.tx,ptr.ty],st=bpath[0];
   if(shift){const p=[[st[0],st[1]]],dx=cur[0]-st[0],dy=cur[1]-st[1],sx=Math.sign(dx),sy=Math.sign(dy);let x=st[0],y=st[1];
@@ -1014,11 +1055,13 @@ function updPath(shift){if(!bpath)return;const cur=[ptr.tx,ptr.ty],st=bpath[0];
     if(i>=0){bpath.length=i+1;if(T-bpLast>.05){bpLast=T;snd(380,.03,'triangle',.015)}}else{bpath.push(nt);if(T-bpLast>.05){bpLast=T;snd(520+Math.min(bpath.length,40)*9,.03,'triangle',.012)}}
     if(bpath.length>500)bpath.length=500;l=bpath[bpath.length-1]}}
 function pathDirs(b){return b.map((t,i)=>i<b.length-1?dirTo(t,b[i+1]):b.length>1?dirTo(b[i-1],t):rotSel)}
-function commitBelts(){const b=bpath;bpath=null;if(!b||!isBelt(tool))return;const ds=pathDirs(b);let n=0;
-  b.forEach((t,i)=>{const r=place(tool,t[0],t[1],ds[i]);if(r&&r.n){n++;WM.st.placed++;GLB.placed++;if(n<=24)setTimeout(()=>burst(t[0]+.5,t[1]+.5,3,['#cbb994','#fff'],1.6,.35,'d'),i*12)}});
+function keepIdx(b,ds){const k=new Set();if(b.length<2)return k;const L=b.length-1,e=at(b[L][0],b[L][1]);if(e&&e.type==='belt')k.add(L);
+  const s0=at(b[0][0],b[0][1]);if(s0&&s0.type==='belt'&&s0.rot!==ds[0]&&s0.out)k.add(0);return k}
+function commitBelts(){const b=bpath;bpath=null;if(!b||!isBelt(tool))return;const ds=pathDirs(b),keep=keepIdx(b,ds);let n=0;
+  b.forEach((t,i)=>{if(keep.has(i))return;const r=place(tool,t[0],t[1],ds[i]);if(r&&r.n){n++;WM.st.placed++;GLB.placed++;if(n<=24)setTimeout(()=>burst(t[0]+.5,t[1]+.5,3,['#cbb994','#fff'],1.6,.35,'d'),i*12)}});
   rotSel=ds[ds.length-1];if(n){snd(620,.07,'triangle',.035,1.25);if(n>2)setTimeout(()=>snd(930,.08,'triangle',.025),70)}else if(b.length===1&&!at(b[0][0],b[0][1]))snd(170,.12,'square',.02,.7);uiDirty=true}
-function drawBeltPlan(z,ox,oy){const ds=pathDirs(bpath),gs=[],bad=[];
-  bpath.forEach((t,i)=>{const g=mk(tool,t[0],t[1],ds[i]);g.born=-9;const din=i>0?dirTo(bpath[i-1],t):ds[i];g.ent=(din+2)%4;if(g.ent===ds[i])g.ent=(ds[i]+2)%4;
+function drawBeltPlan(z,ox,oy){const ds=pathDirs(bpath),gs=[],bad=[],keep=keepIdx(bpath,ds);
+  bpath.forEach((t,i)=>{if(keep.has(i)){const cx=(t[0]+.5)*z+ox,cy=(t[1]+.5)*z+oy;ctx.fillStyle='#1fa39a';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,z*.18,0,TAU);ctx.fill();ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,z*.06);ctx.beginPath();ctx.moveTo(cx-z*.09,cy);ctx.lineTo(cx+z*.09,cy);ctx.moveTo(cx,cy-z*.09);ctx.lineTo(cx,cy+z*.09);ctx.stroke();return}const g=mk(tool,t[0],t[1],ds[i]);g.born=-9;const din=i>0?dirTo(bpath[i-1],t):ds[i];g.ent=(din+2)%4;if(g.ent===ds[i])g.ent=(ds[i]+2)%4;
     const o=at(t[0],t[1]);if(o&&o.type!=='belt')bad.push(t);else gs.push(g)});
   ctx.globalAlpha=.8;drawBelts(ctx,gs,z,ox,oy,ST,false);ctx.globalAlpha=1;
   ctx.fillStyle='rgba(239,91,60,.3)';for(const t of bad){rr(ctx,t[0]*z+ox+2,t[1]*z+oy+2,z-4,z-4,z*.2);ctx.fill()}
@@ -1035,38 +1078,47 @@ cv.addEventListener('pointermove',e=>{if(!playing)return;const px=ptr.x,py=ptr.y
     vel.x=vel.x*.6+(-dx/cam.z/dt)*.4;vel.y=vel.y*.6+(-dy/cam.z/dt)*.4}
   else if(mode==='rect'){rect.x1=ptr.tx;rect.y1=ptr.ty}
   else if(mode==='belt')updPath(e.shiftKey);
-  else if(mode==='place'){if(isBelt(tool))stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny,d)=>{const o=at(lx,ly);if(o&&o.type==='belt'&&o.rot!==d){o.rot=d;dirty=true}rotSel=d;doPlace(nx,ny,d,false)});
+  else if(mode==='place'){if(isBelt(tool))stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny,d)=>{const o=at(lx,ly);if(o&&o.type==='belt'&&o.rot!==d&&dragSet.has(K(lx,ly))){o.rot=d;dirty=true}rotSel=d;
+      const ex=at(nx,ny);if(ex&&!dragSet.has(K(nx,ny))){if(ex.type==='belt'&&T-bpLast>.15){bpLast=T;snd(760,.06,'triangle',.025,1.3);ring(nx+.5,ny+.5,'#1fa39a',.2,.6,.3)}return}
+      doPlace(nx,ny,d,false);dragSet.add(K(nx,ny))});
     else stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny)=>doPlace(nx,ny,rotSel,false))}
   else if(mode==='del')stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny)=>delAt(nx,ny))});
-function endPtr(e){touches.delete(e.pointerId);if(mode==='belt'){commitBelts();mode=null;return}if(mode==='rect'&&rect){const l=rectEnts();if(rect.kind==='move'){rect=null;mode=null;if(l.length)startMove(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='chip'){rect=null;tool=null;buildBar();if(l.length)makeChip(l);else toast('Aucune machine dans cette zone')}else if(l.length>0)delMany(l);rect=null}
+function endPtr(e){touches.delete(e.pointerId);if(mode==='belt'){commitBelts();mode=null;return}if(mode==='rect'&&rect){const l=rectEnts();if(rect.kind==='copy'){rect=null;mode=null;if(l.length)startCopy(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='move'){rect=null;mode=null;if(l.length)startMove(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='chip'){rect=null;tool=null;buildBar();if(l.length)makeChip(l);else toast('Aucune machine dans cette zone')}else if(l.length>0)delMany(l);rect=null}
   if(mode==='pan'&&performance.now()-lastPan>80){vel.x=vel.y=0}if(touches.size<2)pinch=null;if(mode==='pinch'&&touches.size)return;mode=null;uiDirty=true}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('pointerleave',()=>{if(!mode)ptr.in=false});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(playing)zoomTo(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0015)),e.clientX,e.clientY)},{passive:false});
-function setTool(t){if(t&&!['erase','chipsel','chip','movesel'].includes(t)&&!unlocked.has(t))return;if(tool==='move'){cancelMove();if(t==='movesel')return}if(mode==='belt'||mode==='place'||mode==='rect'){bpath=null;rect=null;mode=null}tool=(tool===t)?null:t;if(tool)fresh.delete(tool);buildBar();uiDirty=true}
+function setTool(t){if(t&&!['erase','chipsel','chip','movesel','copysel'].includes(t)&&!unlocked.has(t))return;if(tool==='move'){cancelMove();if(t==='movesel')return}if(mode==='belt'||mode==='place'||mode==='rect'){bpath=null;rect=null;mode=null}tool=(tool===t)?null:t;if(tool)fresh.delete(tool);buildBar();uiDirty=true}
 function setSpeed(i){spI=Math.max(0,Math.min(SPEEDS.length-1,i));if(tuto)tuto.f.speed=1;const s=SPEEDS[spI];$('#bSpd').textContent=s===0?'Temps arrêté':'Vitesse ×'+String(s).replace('.',',');$('#bSpd').classList.toggle('paused',s===0);buildSpd();snd(500+spI*30,.05,'triangle',.02)}
 let hoverCard=null;
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')&&e.key!=='Escape')return;const k=e.key;
   if(openModal){if(openModal.id==='inv'){const i=HKC.indexOf(e.code);if(i>=0&&hoverCard&&unlocked.has(hoverCard)){assignHot(i,hoverCard);e.preventDefault();return}if(e.code==='KeyE'&&!e.target.matches('input')){closeModal();return}}
     if(openModal.id==='colm'&&e.code==='KeyC'){closeModal();return}
+    if(openModal.id==='gd'&&e.code==='KeyJ'){closeModal();return}
     if(openModal.id==='chm'&&e.code==='KeyV'&&!e.target.matches('input')){closeModal();return}
     if(k==='Escape'||(k==='Enter'&&openModal.id==='lvm')){closeModal();e.preventDefault()}return}
   if(!playing)return;
   if(e.code==='Space'){keys.Space=true;e.preventDefault();return}
   keys[e.code]=true;
+  if(e.ctrlKey||e.metaKey){if(e.code==='KeyC'){e.preventDefault();if(tool==='move')moveToCopy();else{setTool('copysel');if(tool==='copysel')toast('Copier : glisse un rectangle autour des machines')}return}
+    if(e.code==='KeyX'){e.preventDefault();if(tool!=='move'){setTool('movesel');if(tool==='movesel')toast('Couper : glisse un rectangle autour des machines')}return}
+    if(e.code==='KeyV'){e.preventDefault();holdClip();return}}
+  if(tool==='move'&&e.code==='KeyC'){moveToCopy();return}
   const hi=HKC.indexOf(e.code.replace('Numpad','Digit'));if(hi>=0&&!e.ctrlKey&&!e.metaKey){if(hot[hi])setTool(hot[hi]);return}
   if(k==='Escape'&&mode==='belt'){bpath=null;mode=null;toast('Tracé annulé');return}
   if(k==='Escape'&&tool==='move'){cancelMove();return}
   if(k==='Escape'){if(tool){tool=null;buildBar()}else if($('#spdPop').classList.contains('show'))$('#spdPop').classList.remove('show');else openPause()}
   else if(e.code==='KeyX')setTool('erase');
   else if(e.code==='KeyV')openChips();
-  else if(e.code==='KeyM')setTool('movesel');
+  else if(e.code==='KeyM')setTool(e.shiftKey?'copysel':'movesel');
   else if(e.code==='KeyE')openInv();
   else if(e.code==='KeyR'){rotSel=(rotSel+(e.shiftKey?3:1))%4;snd(700,.04,'sine',.02)}
+  else if(e.code==='KeyT'&&['belt','fastbelt','merger'].includes(tool)){const L=['belt','fastbelt','merger'].filter(t=>unlocked.has(t));tool=L[(L.indexOf(tool)+1)%L.length];buildBar();snd(640,.05,'triangle',.025,1.2);toast(INFO[tool][0]+(tool==='merger'?' : jusqu\'à 3 entrées':''))}
   else if(e.code==='KeyT'){const o=!tool&&at(ptr.tx,ptr.ty);if(o&&o.type==='sorter'){o.filter=null;toast('Le trieur a tout oublié')}else{variant=(variant+1)%3;toast(['Rotateur : sens horaire','Rotateur : sens antihoraire','Rotateur : demi-tour'][variant])}}
   else if(e.code==='KeyP'){const o=at(ptr.tx,ptr.ty);if(o&&o.type!=='hub'&&unlocked.has(toolOf(o))){tool=toolOf(o);rotSel=o.rot;variant=o.v||0}else tool=null;buildBar()}
   else if(e.code==='KeyU'){if(level>=1||WM.diff==='creative')openM($('#upm'))}
   else if(e.code==='KeyH')openM($('#hlp'));
+  else if(e.code==='KeyJ')openGuide();
   else if(e.code==='KeyC')openM($('#colm'));
   else if(e.code==='KeyI')toggleGoal();
   else if(e.code==='KeyB')goHome();
@@ -1099,7 +1151,7 @@ function buildBar(){const bar=$('#bar');bar.innerHTML='';
     b.ondragover=ev=>{ev.preventDefault();b.classList.add('drop')};b.ondragleave=()=>b.classList.remove('drop');
     b.ondrop=ev=>{ev.preventDefault();b.classList.remove('drop');const d=ev.dataTransfer.getData('text/plain');if(d.startsWith('tool:'))assignHot(i,d.slice(5));else if(d.startsWith('slot:')){const j=+d.slice(5);[hot[i],hot[j]]=[hot[j],hot[i]];buildBar()}};
     b.onmouseenter=()=>{hoverSlot=t;uiDirty=true};b.onmouseleave=()=>{hoverSlot=null;uiDirty=true};bar.appendChild(b)});
-  $('#bErase').classList.toggle('on',tool==='erase');$('#bChip').classList.toggle('on',tool==='chip'||tool==='chipsel');$('#bMove').classList.toggle('on',tool==='move'||tool==='movesel');$('#bInv').classList.toggle('ready',[...fresh].some(t=>!hot.includes(t)))}
+  $('#bErase').classList.toggle('on',tool==='erase');$('#bChip').classList.toggle('on',tool==='chip'||tool==='chipsel');$('#bMove').classList.toggle('on',['move','movesel','copysel','paste'].includes(tool));$('#bInv').classList.toggle('ready',[...fresh].some(t=>!hot.includes(t)))}
 {const e=$('#eraseIc').getContext('2d');e.drawImage(toolIcon('erase',84),0,0);$('#invIc').getContext('2d').drawImage(toolIcon('inv',84),0,0)}
 $('#bErase').onclick=()=>setTool('erase');$('#bErase').onmouseenter=()=>{hoverSlot='erase';uiDirty=true};$('#bErase').onmouseleave=()=>{hoverSlot=null;uiDirty=true};
 $('#bInv').onclick=()=>openInv();$('#bMove').onclick=()=>setTool('movesel');
@@ -1118,7 +1170,8 @@ function renderInv(){const tabs=[['all','Tout'],['fav','Favoris ('+SET.favs.leng
   const g=$('#iGrid');g.innerHTML='';if(!list.length){g.innerHTML='<p class="small">'+(iTab==='fav'?'Aucun favori pour l\'instant : clique l\'étoile d\'une machine.':'Aucune machine ne correspond.')+'</p>';return}
   for(const t of list){const lk=!unlocked.has(t),d=document.createElement('div');d.className='icard'+(lk?' lock':'')+(fresh.has(t)?' new':'');d.tabIndex=0;
     d.appendChild(cachedIcon(t,128));const hi=hot.indexOf(t);
-    d.insertAdjacentHTML('beforeend',`<b>${INFO[t][0]}</b><span>${lk?'Débloqué au niveau '+(unlockLv(t)+1):INFO[t][1]}</span>`+(hi>=0?`<span class="hk">${HK[hi]}</span>`:'')+(!lk&&hi<0?'<button class="pin">Barre +</button>':'')+`<button class="star${SET.favs.includes(t)?' on':''}" aria-label="Favori">★</button>`);
+    d.insertAdjacentHTML('beforeend',`<b>${INFO[t][0]}</b><span>${lk?'Débloqué au niveau '+(unlockLv(t)+1):INFO[t][1]}</span>`+(hi>=0?`<span class="hk">${HK[hi]}</span>`:'')+(!lk&&hi<0?'<button class="pin">Barre +</button>':'')+`<button class="star${SET.favs.includes(t)?' on':''}" aria-label="Favori">★</button><button class="gq" aria-label="Guide">?</button>`);
+    d.querySelector('.gq').onclick=ev=>{ev.stopPropagation();openGuide(t)};
     d.querySelector('.star').onclick=ev=>{ev.stopPropagation();const i=SET.favs.indexOf(t);if(i>=0)SET.favs.splice(i,1);else SET.favs.push(t);saveSet();renderInv()};
     const pin=d.querySelector('.pin');if(pin)pin.onclick=ev=>{ev.stopPropagation();let i=hot.indexOf(null);if(i<0)i=11;assignHot(i,t)};
     if(!lk){d.draggable=true;d.ondragstart=ev=>ev.dataTransfer.setData('text/plain','tool:'+t);d.onclick=()=>{closeModal();tool=t;fresh.delete(t);buildBar()};d.onkeydown=ev=>{if(ev.key==='Enter')d.click()}}
@@ -1129,6 +1182,69 @@ function openM(m){if(openModal)closeModal();openModal=m;m.classList.add('show');
 function closeModal(){if(!openModal)return;const m=openModal;m.classList.remove('show');openModal=null;if(m.id==='pm')paused=false;if(m.id==='inv'){document.body.classList.remove('inv');hoverCard=null}}
 $$('[data-close]').forEach(b=>b.onclick=closeModal);
 $$('.modal').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m)closeModal()}));
+const DOC={belt:['Le convoyeur transporte les formes de case en case, dans le sens de sa flèche. Maintiens le clic et glisse : le tracé suit ta souris et prend les virages tout seul.','Passer sur un convoyeur existant le raccorde sans le casser. T change de type : normal, rapide ou fusionneur.'],
+ fastbelt:['Même rôle que le convoyeur, mais presque deux fois plus rapide. Idéal pour les lignes principales qui doivent tout absorber.','Un convoyeur rapide qui se jette dans un convoyeur normal est freiné par lui.'],
+ merger:['Le fusionneur reçoit des formes par l\'arrière, la gauche et la droite, et les envoie toutes vers l\'avant. Les entrées passent chacune leur tour, aucune n\'est oubliée.','Place-le là où plusieurs lignes se rejoignent, et vérifie que la sortie peut suivre le débit.'],
+ splitter:['Le répartiteur distribue ce qu\'il reçoit à tour de rôle vers l\'avant, la gauche et la droite. Si une sortie est bloquée, il passe à la suivante.','Pratique pour alimenter plusieurs machines lentes avec une seule ligne.'],
+ sorter:['Le trieur retient la première forme qu\'il voit passer. Ensuite, les formes identiques filent tout droit et toutes les autres sortent à droite.','Survole-le sans outil et appuie sur T pour qu\'il oublie sa forme.'],
+ tunnel:['Le tunnel fait passer les formes sous le sol jusqu\'à 4 cases plus loin. Pose d\'abord l\'entrée, puis la sortie dans le même sens.','Parfait pour croiser deux lignes sans les mélanger.'],
+ catapult:['La catapulte lance chaque forme par-dessus tout ce qui la gêne, jusqu\'à 7 cases devant elle, sur la première machine ou le premier convoyeur capable de la recevoir.','Avec la catapulte en main, une courbe pointillée montre où tombera la forme.'],
+ portal:['Le portail téléporte les formes vers son portail jumeau, quelle que soit la distance. Le premier posé est l\'émetteur, le suivant le récepteur.','Supprimer un côté supprime aussi l\'autre.'],
+ silo:['Le silo stocke jusqu\'à 300 exemplaires d\'une même forme et les relâche dès que sa sortie est libre. Il amortit les à-coups de l\'usine.','Le compteur sur le silo indique son remplissage.'],
+ trash:['La corbeille détruit tout ce qui y entre, par n\'importe quel côté.','Utile pour jeter la moitié inutile d\'un découpage.'],
+ extractor:['L\'extracteur se pose sur un gisement et produit sa ressource en continu : une forme, une couleur ou un qubit selon le gisement.','Plusieurs extracteurs sur un même gisement multiplient la production.'],
+ cutter:['Le découpeur coupe chaque forme verticalement. La moitié gauche sort par la sortie gauche, la moitié droite par la sortie droite.','Les deux sorties doivent pouvoir évacuer, sinon la machine s\'arrête : une corbeille récupère la moitié inutile.'],
+ rotator:['Le rotateur tourne la forme d\'un quart de tour. T change le sens : horaire, antihoraire ou demi-tour.','Trois rotateurs horaires valent un antihoraire, mais un seul réglé avec T suffit.'],
+ stacker:['L\'empileur pose la forme de l\'entrée droite sur celle de l\'entrée gauche. Si les deux se complètent, elles fusionnent dans la même couche ; sinon la seconde devient une couche au-dessus.','Une forme peut avoir jusqu\'à quatre couches.'],
+ unstacker:['Le dépileur retire la couche du dessus d\'une forme : le reste sort à gauche, la couche retirée à droite.','Une forme d\'une seule couche ressort intacte par la gauche.'],
+ mirror:['Le miroir retourne la forme de gauche à droite. Les moulins changent de sens et deviennent des moulins inversés.','Indispensable pour les formes qui mélangent les deux sens de moulin.'],
+ inverter:['L\'inverseur retourne l\'ordre des couches : la couche du dessus passe dessous et inversement.','Plus rapide que dépiler puis réempiler.'],
+ painter:['Le peintre peint toute la forme reçue à gauche avec la couleur reçue à droite.','La couleur arrive par l\'entrée marquée de trois points colorés.'],
+ mixer:['Le mélangeur combine deux couleurs : rouge + vert = jaune, rouge + bleu = violet, vert + bleu = cyan, et les trois ensemble donnent du blanc.','Le tableau complet des mélanges est dans le menu Couleurs (C).'],
+ negative:['Le négatif remplace chaque couleur par son opposée : rouge ↔ cyan, vert ↔ violet, bleu ↔ jaune, blanc ↔ brut. Il marche sur les formes comme sur les couleurs.','Une façon rapide d\'obtenir du cyan, du violet ou du jaune sans mélangeur.'],
+ stripper:['Le décapant enlève toute la peinture : la forme ressort brute.','Utile pour repeindre une forme d\'une autre couleur.'],
+ superposer:['Le superposeur fusionne deux formes classiques en un état superposé qui oscille entre les deux. Toute machine agit ensuite sur les deux états à la fois.','Deux formes identiques ne donnent pas de superposition : elles restent une forme classique.'],
+ observer:['L\'observateur mesure un état superposé et le sépare : le premier état sort à gauche, le second à droite.','Il n\'accepte que des formes superposées.'],
+ cloner:['Le duplicateur consomme un qubit (entrée droite) pour faire deux copies de la forme (entrée gauche).','Les qubits s\'extraient des cristaux violets, plus loin du noyau.']};
+const GIN={cutter:['RrRrCbCb'],rotator:['CrRuCuRu'],stacker:['CuCu----','----RrRr'],unstacker:['CuCuCuCu:RrRrRrRr'],mirror:['WuWu----'],inverter:['CuCuCuCu:RrRrRrRr'],painter:['RuRuRuRu','#r'],mixer:['#r','#g'],negative:['CrCrCrCr'],stripper:['CrRgCbRy'],superposer:['CuCuCuCu','RuRuRuRu'],observer:['CuCuCuCu|RuRuRuRu'],cloner:['SbSbCuCu','@q']};
+let gdT='belt';
+function gdSteps(t){const C='CuCuCuCu';if(GIN[t]){const e=mk(t,0,0,0);e.inb=GIN[t].slice();return[{in:GIN[t],out:compute(e)}]}
+  switch(t){case 'merger':return[{in:[C,null,null],out:[C]},{in:[null,'RuRuRuRu',null],out:['RuRuRuRu']},{in:[null,null,'SrSrSrSr'],out:['SrSrSrSr']}];
+    case 'splitter':return[{in:[C],out:[C,null,null]},{in:[C],out:[null,C,null]},{in:[C],out:[null,null,C]}];
+    case 'sorter':return[{in:[C],out:[C,null]},{in:['RuRuRuRu'],out:[null,'RuRuRuRu']}];
+    case 'extractor':return[{in:[],out:[C]}];case 'trash':return[{in:[C],out:[]}];default:return[{in:[C],out:[C]}]}}
+function openGuide(t){if(t)gdT=t;const L=$('#gdList');L.innerHTML='';for(const[,n,list]of CATS){L.insertAdjacentHTML('beforeend','<h4>'+n+'</h4>');for(const x of list){const b=document.createElement('button');b.className=(x===gdT?'on':'')+(unlocked.has(x)?'':' lk');b.appendChild(cachedIcon(x,64));const sp=document.createElement('span');sp.textContent=INFO[x][0];b.appendChild(sp);b.onclick=()=>openGuide(x);L.appendChild(b)}}
+  $('#gdIc').getContext('2d').clearRect(0,0,112,112);$('#gdIc').getContext('2d').drawImage(cachedIcon(gdT,112),0,0);$('#gdN').textContent=INFO[gdT][0];$('#gdC').textContent=(CATS.find(c=>c[2].includes(gdT))||['',''])[1];
+  const lk=playing&&!unlocked.has(gdT);$('#gdL').classList.toggle('hide',!lk);$('#gdL').textContent='Débloqué au niveau '+(unlockLv(gdT)+1);
+  const d=DOC[gdT]||[INFO[gdT][1],''];$('#gdT').textContent=d[0];$('#gdTip').textContent='Astuce : '+d[1];$('#gdTip').classList.toggle('hide',!d[1]);
+  const ps=ports(Object.assign(mk(gdT,0,0,0),{mode:'in'})),ni=ps.filter(p=>!p.o).length,no=ps.filter(p=>p.o).length+((gdT==='tunnel'||gdT==='portal')?1:0);
+  $('#gdP').textContent=gdT==='belt'||gdT==='fastbelt'?'Entrée à l\'arrière (et sur les côtés pour une jonction) · sortie à l\'avant.':gdT==='trash'?'Entrées : les 4 côtés · aucune sortie.':'Entrée'+(ni>1?'s':'')+' : '+ni+' (pattes vertes) · sortie'+(no>1?'s':'')+' : '+no+' (pattes orange)'+(DEF[realType(gdT)].ins?' · temps de travail : '+String(DEF[realType(gdT)].time).replace('.',',')+' s sans amélioration.':'.');
+  const st=gdSteps(gdT),ins=[...new Set(st.flatMap(x=>x.in).filter(Boolean))],outs=[...new Set(st.flatMap(x=>x.out).filter(Boolean))];
+  $('#gdEq').innerHTML=(ins.length?ins.map(k=>`<img alt="" src="${shapeURL(k)}">`).join('<span>+</span>'):'<small>gisement</small>')+'<span>→</span>'+(outs.length?outs.map(k=>`<img alt="" src="${shapeURL(k)}">`).join('<span>'+(gdT==='splitter'||gdT==='merger'||gdT==='sorter'?'/':'+')+'</span>'):'<small>détruit</small>');
+  if(!openModal||openModal.id!=='gd')openM($('#gd'))}
+function gdDraw(){if(!openModal||openModal.id!=='gd')return;const cn=$('#gdDemo'),Wc=cn.clientWidth,Hc=cn.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(cn.width!==Wc*dp){cn.width=Wc*dp;cn.height=Hc*dp}
+  const c=cn.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.fillStyle='#e8dcc3';c.fillRect(0,0,Wc,Hc);const t=gdT,z=Math.min(60,Hc/5.2),P=1.4+(['tunnel','portal','catapult'].includes(t)?.6:0),cyc=T/(P*1.6),step=Math.floor(cyc),ph=cyc%1;
+  c.strokeStyle='rgba(120,90,50,.12)';c.lineWidth=1;c.beginPath();for(let x=Wc/2%z;x<Wc;x+=z){c.moveTo(x,0);c.lineTo(x,Hc)}for(let y=Hc/2%z;y<Hc;y+=z){c.moveTo(0,y);c.lineTo(Wc,y)}c.stroke();
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  if(t==='belt'||t==='fastbelt'){const bs=[-2,-1,0,1,2].map(x=>{const b=mk(t,x,0,1);b.born=-9;return b}),ox=Wc/2-z/2,oy=Hc/2-z/2;drawBelts(c,bs,z,ox,oy,T,false);
+    for(let i=0;i<5;i++){const x=((T*(t==='fastbelt'?1.8:1)*1.2+i)%5)-2.5;shp(c,['CuCuCuCu','RrRrRrRr','SbSbSbSb','CyCyCyCy','RuRuRuRu'][i],(x+.5)*z+ox,oy+z/2,z*IS)}return}
+  if(t==='tunnel'||t==='portal'){const a=mk(t,-2,0,1),b=mk(t,2,0,1);a.born=b.born=-9;a.mode='in';b.mode='out';a.link=b;const ox=Wc/2-z/2,oy=Hc/2-z/2;
+    const bl=[mk('belt',-3,0,1),mk('belt',3,0,1)];bl.forEach(x=>x.born=-9);drawBelts(c,bl,z,ox,oy,T,false);
+    if(t==='tunnel'){c.save();c.setLineDash([6,6]);c.strokeStyle='rgba(43,33,24,.35)';c.lineWidth=3;c.beginPath();c.moveTo(-1.5*z+ox+z/2,oy+z/2);c.lineTo(1.5*z+ox+z/2,oy+z/2);c.stroke();c.restore()}
+    drawB(c,a,z,ox,oy,T,true);drawB(c,b,z,ox,oy,T,true);
+    if(ph<.4)shp(c,'CuCuCuCu',(-3+ease(ph/.4))*z+ox+z/2,oy+z/2,z*IS*(1-Math.max(0,ph-.3)*8));
+    else if(ph<.6){if(t==='portal'){const k=(ph-.4)/.2;c.strokeStyle=`rgba(246,166,220,${1-k})`;c.lineWidth=8*(1-k)+1;c.beginPath();c.moveTo(-2*z+ox+z/2,oy+z/2);c.lineTo(2*z+ox+z/2,oy+z/2);c.stroke()}}
+    else{const k=(ph-.6)/.4;shp(c,'CuCuCuCu',(2+ease(k))*z+ox+z/2,oy+z/2,z*IS*Math.min(1,.2+k*3))}return}
+  const e=mk(t,0,0,0);e.born=-9;if(t==='extractor')e.res='CuCuCuCu';if(t==='portal'||t==='tunnel')e.mode='in';const w=DEF[realType(t)].w,ox=Wc/2-w*z/2,oy=Hc/2-z/2;
+  if(t==='extractor'){c.fillStyle=TINT[0];c.fillRect(ox,oy,z,z)}
+  const ps=ports(e),ins=ps.filter(p=>!p.o),outs=ps.filter(p=>p.o),stp=gdSteps(t),S2=stp[step%stp.length];
+  const stubs=[];(t==='trash'?ins.slice(0,1):ins).forEach(p=>stubs.push(mk('belt',p.x-DX[p.d],p.y-DY[p.d],p.d)));outs.forEach(p=>{const k=t==='catapult'?2:1;for(let i=1;i<=k;i++)if(t!=='catapult'||i===k)stubs.push(mk('belt',p.x+DX[p.d]*i,p.y+DY[p.d]*i,p.d))});stubs.forEach(b=>b.born=-9);drawBelts(c,stubs,z,ox,oy,T,false);
+  e.busy=ph>.4&&ph<.6&&!!DEF[realType(t)].ins;e.t=(ph-.4)/.2;if(t==='extractor'){e.t=ph;e.spin=T*5}if(t==='catapult')e.arm=ph>.55&&ph<.75?1-(ph-.55)/.2:0;
+  drawB(c,e,z,ox,oy,T,true);const S=z*IS;
+  if(ph<.42)ins.forEach((p,i)=>{const k=S2.in[i];if(!k)return;const q=ease(Math.min(1,ph/.38)),cx=p.x+.5-DX[p.d]*(1-q),cy=p.y+.5-DY[p.d]*(1-q);shpAny(c,k,cx*z+ox,cy*z+oy,S*(ph>.32?1-(ph-.32)*6:1))});
+  if(ph>=.6)outs.forEach((p,i)=>{const k=S2.out[i];if(!k)return;const q=ease((ph-.6)/.4),far=t==='catapult'?2:1,cx=p.x+.5+DX[p.d]*q*far,cy=p.y+.5+DY[p.d]*q*far-(t==='catapult'?Math.sin(q*PI)*1.2:0);shpAny(c,k,cx*z+ox,cy*z+oy,S*Math.min(1,.3+q*3))});
+  if(t==='trash'&&ph>.42&&ph<.7){burst;c.fillStyle='rgba(239,91,60,'+(1-(ph-.42)/.28)+')';c.beginPath();c.arc(ox+z/2,oy+z/2,z*.5*(ph-.42)/.28+4,0,TAU);c.fill()}}
+$('#bGuide').onclick=()=>openGuide();$('#mGuide').onclick=()=>openGuide();$('#hGuide').onclick=()=>openGuide();
 $('#bUp').onclick=()=>openM($('#upm'));$('#bHelp').onclick=()=>openM($('#hlp'));$('#bMenu').onclick=openPause;$('#home').onclick=goHome;
 $('#bSpd').onclick=()=>{$('#spdPop').classList.toggle('show')};
 function buildSpd(){const p=$('#spdPop');p.innerHTML='';SPEEDS.forEach((s,i)=>{const b=document.createElement('button');b.className='btn'+(i===spI?' on':'');b.textContent=s===0?'Stop':'×'+String(s).replace('.',',');b.onclick=()=>{setSpeed(i)};p.appendChild(b)})}
@@ -1171,11 +1287,13 @@ function updUI(){const g=goalOf(level);
   $('#gtip').textContent=tip;
   const ub=$('#bUp');ub.classList.toggle('hide',level<1&&WM.diff!=='creative');ub.classList.toggle('ready',UPG.some(u=>canBuy(u.id)));
   let info;const hs=hoverSlot||tool;
-  if(tool==='movesel'&&!hoverSlot)info='Déplacer — glisse un rectangle autour des machines à déplacer · Échap pour annuler';
-  else if(tool==='move'&&curChip&&!hoverSlot)info='Déplacement de '+curChip.n+' machine'+(curChip.n>1?'s':'')+' — clic pour les reposer · R pour tourner · clic droit ou Échap pour tout remettre en place';
+  if(tool==='copysel'&&!hoverSlot)info='Copier — glisse un rectangle autour des machines à copier · Échap pour annuler';
+  else if(tool==='paste'&&curChip&&!hoverSlot)info='Coller '+curChip.n+' machine'+(curChip.n>1?'s':'')+' — clic pour coller, autant de fois que tu veux · R pour tourner · clic droit ou Échap pour arrêter';
+  else if(tool==='movesel'&&!hoverSlot)info='Déplacer — glisse un rectangle autour des machines à déplacer · Échap pour annuler';
+  else if(tool==='move'&&curChip&&!hoverSlot)info='Déplacement de '+curChip.n+' machine'+(curChip.n>1?'s':'')+' — clic pour les reposer · R pour tourner · clic droit ou Échap pour tout remettre en place · C pour copier au lieu de déplacer';
   else if(tool==='chip'&&curChip&&!hoverSlot)info='Puce « '+curChip.name+' » — clic pour la poser, autant de fois que tu veux · R pour tourner · Échap pour arrêter';
   else if(tool==='chipsel'&&!hoverSlot)info='Nouvelle puce — glisse un rectangle autour des machines à enregistrer · Échap pour annuler';
-  else if(hs){info=INFO[hs][0]+' — '+INFO[hs][1];if(isBelt(tool)&&!hoverSlot)info=INFO[tool][0]+' — glisse pour tracer, relâche pour poser · reviens en arrière pour raccourcir · Maj : tracé en L · clic droit ou Échap pendant le tracé : annuler';else if(tool&&tool!=='erase'&&!hoverSlot)info+=' · R pour tourner · double clic droit pour lâcher';if(hs==='erase')info+=' Maj + clic droit glissé marche aussi.'}
+  else if(hs){info=INFO[hs][0]+' — '+INFO[hs][1];if((isBelt(tool)||tool==='merger')&&!hoverSlot)info=INFO[tool][0]+(tool==='merger'?' — jusqu\'à 3 entrées vers 1 sortie · R pour tourner':' — maintiens et glisse : le tracé suit ta souris · passer sur un convoyeur existant le raccorde sans le casser')+' · T : convoyeur, rapide ou fusionneur';else if(tool&&tool!=='erase'&&!hoverSlot)info+=' · R pour tourner · double clic droit pour lâcher';if(hs==='erase')info+=' Maj + clic droit glissé marche aussi.'}
   else{const e=ptr.in&&at(ptr.tx,ptr.ty),r=ptr.in&&resAt(ptr.tx,ptr.ty);
     if(e&&e.type==='hub')info='Noyau — reçoit les formes de tous les côtés. Livre la forme demandée pour progresser.';
     else if(e){const t=toolOf(e);info=INFO[t][0]+((e.type==='tunnel'||e.type==='portal')?(e.mode==='in'?(e.type==='portal'?' émetteur':' (entrée)')+(e.link?'':', sans jumeau'):(e.type==='portal'?' récepteur':' (sortie)')):'')+(e.type==='silo'?' · '+e.n+' / 300':'')+(e.type==='catapult'&&!e.tgt?' · aucune cible devant':'')+' · P pour copier · clic droit pour supprimer'}
@@ -1226,7 +1344,12 @@ function makeChip(list){const d=chipData(list);pendingChip={w:d.w,h:d.h,n:d.n,ne
   editChip=null;openChipForm()}
 /* déplacement */
 let moving=null;
-function startMove(list){const d=chipData(list,true);for(const e of list)del(e);moving={ox:d.ox,oy:d.oy};curChip=Object.assign(d,{id:'mv'+Date.now(),name:'Déplacement',col:'#3a7fd5'});tool='move';rotSel=0;planCache=null;buildBar();snd(420,.12,'triangle',.03,1.8);uiDirty=true}
+let clip=null;
+function setClip(list){clip=Object.assign(chipData(list,false),{id:'cp'+Date.now(),name:'Copie',col:'#1fa39a'})}
+function holdClip(){if(!clip){toast('Le presse-papiers est vide : Ctrl + C ou Ctrl + X d\'abord');return}if(tool==='move')cancelMove();curChip=clip;tool='paste';planCache=null;buildBar();uiDirty=true;snd(700,.08,'triangle',.03,1.3)}
+function startCopy(list){setClip(list);rotSel=0;holdClip();toast(clip.n+' machine'+(clip.n>1?'s':'')+' copiée'+(clip.n>1?'s':'')+' — clic pour coller, autant de fois que tu veux')}
+function moveToCopy(){if(tool!=='move'||!moving)return;const m=moving;moving=null;const r=rotSel;pasteChip(m.ox,m.oy,0,true);rotSel=r;holdClip();toast('Mode copie : les originaux sont revenus en place')}
+function startMove(list){setClip(list);const d=chipData(list,true);for(const e of list)del(e);moving={ox:d.ox,oy:d.oy};curChip=Object.assign(d,{id:'mv'+Date.now(),name:'Déplacement',col:'#3a7fd5'});tool='move';rotSel=0;planCache=null;buildBar();snd(420,.12,'triangle',.03,1.8);uiDirty=true}
 function cancelMove(){if(!moving)return;const m=moving;moving=null;const ok=pasteChip(m.ox,m.oy,0,true);tool=null;curChip=null;buildBar();if(ok)toast('Déplacement annulé : tout est revenu en place')}
 function movingEnts(){if(!moving||!curChip)return[];return curChip.ents.map(([t,dx,dy,rot,v,m,ch,ex])=>[realType(t),moving.ox+dx,moving.oy+dy,rot,t==='fastbelt'?1:(realType(t)==='belt'?0:v),m,ch,realType(t)==='belt'?0:ex])}
 function openChipForm(){const c=editChip||pendingChip;$('#chcT').textContent=editChip?'Modifier la puce':'Nouvelle puce';$('#chcImg').src=c.img;$('#chcName').value=editChip?editChip.name:'Puce '+(CHIPS.length+1);$('#chcDesc').value=editChip?editChip.desc||'':'';
@@ -1312,9 +1435,9 @@ const DEFHOT=['belt','extractor','cutter','rotator','stacker','painter','mixer',
 function loadData(d){reset(d.seed|0);WM={name:d.name||'Monde',icon:d.icon||'CuCuCuCu',diff:DIFF[d.diff]?d.diff:'classic',created:d.created||Date.now(),play:d.play||0,st:Object.assign({deliv:0,placed:0,erased:0},d.st||{})};
   wMus=new Set(Array.isArray(d.mus)?d.mus:[]);for(const k in(d.stock||{}))note(k);
   level=d.lv|0;prog=d.prog|0;stock=Object.assign({},d.stock||{});up=Object.assign({belt:0,extract:0,proc:0,paint:0,quant:0},d.up||{});
-  unlocked=new Set(WM.diff==='creative'?ALL:(d.un||['belt','extractor']));unlocked.add('belt');unlocked.add('extractor');for(let l=0;l<Math.min(level,LV.length);l++)for(const u of LV[l].un)unlocked.add(u);fresh=new Set();
+  unlocked=new Set(WM.diff==='creative'?ALL:(d.un||['belt','extractor']));unlocked.add('belt');unlocked.add('extractor');unlocked.add('merger');for(let l=0;l<Math.min(level,LV.length);l++)for(const u of LV[l].un)unlocked.add(u);fresh=new Set();
   hot=Array.isArray(d.hot)&&d.hot.length===12?d.hot.map(t=>t&&unlocked.has(t)?t:null):DEFHOT.map(t=>unlocked.has(t)?t:null);
-  for(const t of unlocked)if(!hot.includes(t)){const i=hot.indexOf(null);if(i>=0)hot[i]=t}
+  for(const t of unlocked)if(!hot.includes(t)){const i=hot.indexOf(null);if(i>=0)hot[i]=t}if(!hot.includes('merger')&&!(d.un||[]).includes('merger'))fresh.add('merger');
   spI=(d.v|0)>=4&&typeof d.sp==='number'&&d.sp<SPEEDS.length?d.sp:2;
   if(d.cam){cam.x=d.cam[0];cam.y=d.cam[1];cam.z=cam.tz=d.cam[2]||44}else{cam.x=0;cam.y=0;cam.z=cam.tz=44}
   for(const[t,x,y,r,v,m,ch,ex]of d.ents||[]){if(!DEF[t]||t==='hub')continue;const ts=tilesFor(t,x,y,r);if(ts.some(([a,b])=>at(a,b)))continue;if(t==='extractor'&&!resAt(x,y))continue;
@@ -1410,7 +1533,7 @@ function frameBody(now){const t0=performance.now();let dt=(now-lt)/1000;lt=now;i
       if(Math.abs(cam.z-cam.tz)>.001){const[wx,wy]=s2w(cam.ax,cam.ay);cam.z+=(cam.tz-cam.z)*(1-Math.exp(-dt*14));cam.x=wx-(cam.ax-W/2)/cam.z;cam.y=wy-(cam.ay-H/2)/cam.z}}
     if(ptr.in){const[wx,wy]=s2w(ptr.x,ptr.y);const tx=Math.floor(wx),ty=Math.floor(wy);if(tx!==ptr.tx||ty!==ptr.ty){ptr.tx=tx;ptr.ty=ty;uiDirty=true;if(mode==='rect'&&rect){rect.x1=tx;rect.y1=ty}if(mode==='belt')updPath(keys.ShiftLeft||keys.ShiftRight)}}
     homeT+=dt;if(homeT>.2){homeT=0;const z=cam.z,sx=-cam.x*z+W/2,sy=-cam.y*z+H/2,off=sx<-z*2||sx>W+z*2||sy<-z*2||sy>H+z*2;$('#home').classList.toggle('off',!(off||z<20||(tuto&&TUTO[tuto.i].hl==='#home')))}}
-  render();
+  render();gdDraw();
   if(playing){uiT+=dt;if(uiT>.12||uiDirty){uiT=0;uiDirty=false;updUI();tutoTick();if(openModal&&openModal.id==='upm')updUp()}}
   if(playing&&!crashed&&T-safeT>5){safeT=T;try{safeSnap=snapshot()}catch(e){}}
   qualityTick(dt,performance.now()-t0)}

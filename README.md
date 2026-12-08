@@ -12,11 +12,13 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 
 ## Contenu
 
-- 23 machines : convoyeurs (normal et rapide), répartiteur, trieur, tunnel, catapulte, portail, silo, corbeille, extracteur, découpeur, rotateur, empileur, dépileur, miroir, inverseur, peintre, mélangeur, négatif, décapant, superposeur, observateur, duplicateur.
+- 24 machines : convoyeurs (normal et rapide), fusionneur à 3 entrées, répartiteur, trieur, tunnel, catapulte, portail, silo, corbeille, extracteur, découpeur, rotateur, empileur, dépileur, miroir, inverseur, peintre, mélangeur, négatif, décapant, superposeur, observateur, duplicateur.
 - 20 niveaux puis un mode libre, et 5 familles d'améliorations.
 - Inventaire avec barre rapide (1 à 0, F, G) et favoris.
 - Puces : enregistrer un montage et le recopier dans tous les mondes.
-- Outils Effacer (zone) et Déplacer, vitesse du temps de l'arrêt à ×5.
+- Outils Effacer (zone), Déplacer, copier / couper / coller, vitesse du temps de l'arrêt à ×5.
+- Guide des machines avec une démonstration animée de chacune.
+- Qualité des effets adaptative, sauvegarde automatique toutes les 30 secondes et écran de secours en cas d'erreur.
 - Dix emplacements de mondes, difficultés (Détendu, Classique, Exigeant, Créatif), éditeur d'emblème, import et export de sauvegardes.
 - Tutoriel, statistiques, musée des formes, tableau des mélanges de couleurs.
 
@@ -26,8 +28,10 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 |---|---|
 | Clic gauche | Poser, tracer un convoyeur en glissant |
 | Clic droit | Supprimer (double clic droit : lâcher l'outil) |
-| R / T / P | Tourner / sens du rotateur / pipette |
+| R / T / P | Tourner / variante (sens du rotateur, type de convoyeur) / pipette |
 | E / V / M / X | Inventaire / puces / déplacer / effacer |
+| Ctrl + C / X / V | Copier / couper / coller une zone |
+| J / C / I | Guide des machines / mélanges de couleurs / détails de la mission |
 | B | Revenir au noyau |
 | − / + | Vitesse du temps |
 | Échap | Menu de pause |
