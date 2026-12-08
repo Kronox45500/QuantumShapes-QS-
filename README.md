@@ -60,4 +60,8 @@ Les sauvegardes sont gardées dans le stockage local du navigateur ; exporte-les
 
 ## Crédits
 
+Musiques : blesksound, prettyjohn1 et mondamusic (Pixabay). Bruitages fabriqués par modélisation physique avec `sfx/make.py` (bois, carton, papier, métal), intégrés au jeu.
+Le dossier `music/` doit rester à côté de `index.html`.
+
+
 Polices intégrées, sous licence SIL Open Font License 1.1 : Patrick Hand (Patrick Wagesreiter), Lilita One (Juan Montoreano), Courier Prime (Alan Dague-Greene).
