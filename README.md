@@ -27,14 +27,18 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 
 ## Extensions
 
-Quatre extensions sont incluses dans le jeu, **chiffrées** (AES-256-GCM, clé dérivée du code par PBKDF2) : sans leur code d'activation, leur contenu est illisible, même en lisant le code source. Chacune ajoute une pièce, quatre machines et une campagne de 30 niveaux en 3 chapitres :
+Huit extensions sont incluses dans le jeu, **chiffrées** (AES-256-GCM, clé dérivée du code par PBKDF2) : sans leur code d'activation, leur contenu est illisible, même en lisant le code source. Chacune ajoute une pièce, quatre machines et une campagne de 30 niveaux en 3 chapitres :
 
 - **Temps** : rouage, écho, rembobineur, vieillisseur, accélérateur.
 - **Gravité** : planète, effondreur, orbiteur, lévitateur, compresseur.
 - **Chimie** : goutte, transmutateur, réacteur, distillateur, dissolveur.
 - **Électricité** : éclair, dynamo, pylône, soudeur, inducteur (réseau électrique).
+- **Optique** : prisme, loupe, kaléidoscope, diffracteur, éclipse.
+- **Origami** : pli, plieuse, cranteuse, colleuse, froisseur.
+- **Jardin** : pétale, arrosoir, bouturage, greffoir, montée de sève.
+- **Climat** : flocon, congélateur, fondoir, souffleur, orage.
 
-Menu principal → Extensions → « Acheter » (paiement Stripe, voir `INSTALL-LWS.md`) ou entrer un code. Puis créer un monde et choisir l'extension dans « Contenu ».
+Menu principal → Extensions → entrer le code. Puis créer un monde et choisir l'extension dans « Contenu ».
 
 ## Commandes principales
 
