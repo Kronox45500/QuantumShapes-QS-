@@ -52,3 +52,7 @@ Menu principal → Extensions → entrer le code. Puis créer un monde et choisi
 | Échap | Menu de pause |
 
 Les sauvegardes sont gardées dans le stockage local du navigateur ; exporte-les depuis le menu pour les transférer.
+
+## Crédits
+
+Polices intégrées, sous licence SIL Open Font License 1.1 : Patrick Hand (Patrick Wagesreiter), Lilita One (Juan Montoreano), Courier Prime (Alan Dague-Greene).
