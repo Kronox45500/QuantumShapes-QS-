@@ -12,8 +12,8 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 
 ## Contenu
 
-- 24 machines : convoyeurs (normal et rapide), fusionneur à 3 entrées, répartiteur, trieur, tunnel, catapulte, portail, silo, corbeille, extracteur, découpeur, rotateur, empileur, dépileur, miroir, inverseur, peintre, mélangeur, négatif, décapant, superposeur, observateur, duplicateur.
-- 60 niveaux répartis en 7 chapitres, puis un mode libre, et 5 familles d'améliorations.
+- 25 machines : convoyeurs (normal et rapide), fusionneur à 3 entrées, entrepôt nommable avec sorties réglables, répartiteur, trieur, tunnel, catapulte, portail, silo, corbeille, extracteur, découpeur, rotateur, empileur, dépileur, miroir, inverseur, peintre, mélangeur, négatif, décapant, superposeur, observateur, duplicateur.
+- 70 niveaux répartis en 8 chapitres, avec trois pièces supplémentaires (feuille, anneau, éclat), puis un mode libre, et 5 familles d'améliorations.
 - Étoiles à gagner : commandes bonus, 40 succès et une boutique de décorations (noyau, tapis, table).
 - Recettes : clic sur n'importe quelle forme pour voir sa fabrication étape par étape.
 - Inventaire avec barre rapide (1 à 0, F, G) et favoris.
@@ -35,7 +35,7 @@ Pour le publier en ligne, active GitHub Pages sur la branche `main` (Settings �
 | Ctrl + C / X / V | Copier / couper / coller une zone |
 | J / C / I | Guide des machines / mélanges de couleurs / détails de la mission |
 | K | Progression : commandes, succès, boutique |
-| B | Revenir au noyau |
+| B | Revenir au noyau (la souris contre un bord d'écran fait aussi défiler la carte) |
 | − / + | Vitesse du temps |
 | Échap | Menu de pause |
 
