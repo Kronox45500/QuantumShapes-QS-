@@ -755,7 +755,7 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
 </div></div>
 <div class="modal" id="dlcm"><div class="card panel wide">
   <h2>Extensions</h2>
-  <p>Des caisses sont arrivées à l'atelier. Ouvre-les avec tes étoiles, ou avec le code du bon de livraison. <span id="dlcSt"></span></p>
+  <p>Des caisses sont arrivées à l'atelier. Elles sont gratuites : ouvre celle que tu veux avec tes étoiles (chaque caisse ouverte rend la suivante un peu plus chère), ou avec un code. <span id="dlcSt"></span></p>
   <div class="dlcs" id="dlcList"></div>
   <div class="dlcin"><input id="dlcCode" placeholder="QS-XXXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="40"><button class="btn main" id="dlcGo">Activer</button></div>
   <p class="small" id="dlcMsg" style="margin:10px 0 0;min-height:1.4em"></p>
@@ -1012,8 +1012,10 @@ const CATS0=[['move','Transport',['belt','fastbelt','tunnel','catapult','portal'
 const ALL0=CATS0.flatMap(c=>c[2]);let CATS=CATS0,ALL=ALL0;
 /* ================= extensions (DLC) ================= */
 const XC={},XD={},XU={},XM={},XGD={},XRT={},XQ={},XT=[],XB=[],XO=[],XR=new Map();let XPOOL=[],XFIX=[],CAMP=null;
-const DLCP={temps:40,gravite:45,chimie:50,elec:55,optique:60,origami:65,jardin:70,climat:75};
-const DLX={sk:/*DLCSK*/{}/*DLCSK*/,on:{},mods:{},order:['temps','gravite','chimie','elec','optique','origami','jardin','climat'],
+const DLCPR=[30,40,50,60,70,80,90,100];
+const dlcOpen=()=>DLX.order.filter(i=>DLX.mods[i]||(typeof DLC==='object'&&DLC&&DLC[i])).length;
+const dlcPrice=()=>DLCPR[Math.min(dlcOpen(),DLCPR.length-1)];
+const DLX={sk:/*DLCSK*/{"temps":"MCdIOCwoIn5DYFMzLUE7Jj9nQ2IzIFM=","gravite":"MCdIKzskJGRDYiBCKUEvITlgQwMqNiI=","chimie":"MCdILyEsP2RDBTJCKEFaLzplQwU4IzU=","elec":"MCdIKSUgMXlDciVBMEEnPDl7Q2BSLSA=","optique":"MCdIIzkxO3xDZiZALkE/MjR+QwI7LDI=","origami":"MCdIIzssNWxDY1YsMkEkMTFsQ3Q2RlM=","jardin":"MCdIJig3NmRDDldDPEEwMSEZQ2AxLlE=","climat":"MCdILyUsP2xDdS1MI0EtMEt0Q3UsQS8="}/*DLCSK*/,on:{},mods:{},order:['temps','gravite','chimie','elec','optique','origami','jardin','climat'],
   meta:{temps:{n:'Temps',s:'Rouages, échos et paradoxes',d:'Le rouage, plus un écho, un rembobineur, un vieillisseur et un accélérateur. 30 niveaux.',col:'#4f9fc4',ic:'CbCbCbCb:RwRwRwRw'},
     gravite:{n:'Gravité',s:'Chutes, orbites et apesanteur',d:'La planète, plus un effondreur, un orbiteur, un lévitateur et un compresseur. 30 niveaux.',col:'#7a63c9',ic:'CpCpCpCp:SyCuSyCu'},
     chimie:{n:'Chimie',s:'Réactions, distillation et transmutation',d:'La goutte, plus un transmutateur, un réacteur, un distillateur et un dissolveur. 30 niveaux.',col:'#4fb06a',ic:'CgCgCgCg:RyRuRyRu'},
@@ -2417,10 +2419,10 @@ $('#imF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
 $('#imGo').onclick=()=>{let d;try{d=parseImport($('#imT').value)}catch(e){$('#imMsg').textContent='Ce code ne ressemble pas à une sauvegarde valide.';return}
   const i=+$('#imS').value;d.saved=d.saved||Date.now();writeSlot(i,d);closeModal();renderSlots();toast('« '+d.name+' » importé dans l\'emplacement '+(i+1))};
 $('#mImp').onclick=openImport;
-function renderDlc(){const el=$('#dlcList');el.innerHTML='';$('#dlcSt').textContent='Tu as ★ '+GLB.stars+'.';for(const id of DLX.order){const m=DLX.meta[id],on=!!DLX.mods[id],d=document.createElement('div');d.className='dlc'+(on?' on':'');d.style.setProperty('--c',m.col);
-    d.innerHTML=`<span class="st">${on?'Ouverte':'Scellée'}</span><img alt="" src="${shapeURL(m.ic,128)}"><b>${esc(m.n)}</b><em>${esc(m.s)}</em><p>${esc(m.d)}${on?' <strong>→ Nouveau monde, rubrique Contenu.</strong>':''}</p>`+(!on&&DLX.sk[id]?`<button class="btn main buy" data-buy="${id}" ${GLB.stars<DLCP[id]?'disabled':''}>Ouvrir · ★ ${DLCP[id]}</button>`:'');const bb=d.querySelector('[data-buy]');if(bb)bb.onclick=()=>dlxBuy(id,bb);el.appendChild(d)}}
+function renderDlc(){const el=$('#dlcList');el.innerHTML='';$('#dlcSt').textContent='Tu as ★ '+GLB.stars+'. Prochaine caisse : ★ '+dlcPrice()+'.';for(const id of DLX.order){const m=DLX.meta[id],on=!!DLX.mods[id],d=document.createElement('div');d.className='dlc'+(on?' on':'');d.style.setProperty('--c',m.col);
+    d.innerHTML=`<span class="st">${on?'Ouverte':'Scellée'}</span><img alt="" src="${shapeURL(m.ic,128)}"><b>${esc(m.n)}</b><em>${esc(m.s)}</em><p>${esc(m.d)}${on?' <strong>→ Nouveau monde, rubrique Contenu.</strong>':''}</p>`+(!on&&DLX.sk[id]?`<button class="btn main buy" data-buy="${id}" ${GLB.stars<dlcPrice()?'disabled':''}>Ouvrir · ★ ${dlcPrice()}</button>`:'');const bb=d.querySelector('[data-buy]');if(bb)bb.onclick=()=>dlxBuy(id,bb);el.appendChild(d)}}
 function dlxSk(id){const v=DLX.sk[id];if(!v)return null;const b=atob(v),m='atelier-n7';let o='';for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^m.charCodeAt(i%m.length));return o}
-async function dlxBuy(id,btn){const p=DLCP[id];if(GLB.stars<p||DLX.mods[id])return;btn.disabled=true;btn.textContent='Ouverture…';const code=dlxSk(id);
+async function dlxBuy(id,btn){const p=dlcPrice();if(GLB.stars<p||DLX.mods[id])return;btn.disabled=true;btn.textContent='Ouverture…';const code=dlxSk(id);
   if(!code||!await dlxTry(id,code)){btn.disabled=false;btn.textContent='Ouvrir · ★ '+p;$('#dlcMsg').textContent=code?'Cette caisse refuse de s\'ouvrir.':'L\'ouverture avec les étoiles n\'est pas disponible dans cette version. Utilise un code d\'activation.';return}
   GLB.stars-=p;saveGlb();DLC[id]=normCode(code);try{localStorage.setItem('ffq-dlc',JSON.stringify(DLC))}catch(e){}
   $('#dlcMsg').textContent='Caisse « '+DLX.meta[id].n+' » ouverte !';sfx('unlock');renderDlc();renderSlots();if(playing)uiDirty=true}
