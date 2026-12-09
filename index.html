@@ -695,7 +695,7 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
     <b>Clic gauche</b><span>Poser la machine en main. Avec un tapis, maintiens et glisse : le tracé suit ta souris.</span>
     <b>Clic droit</b><span>Supprimer en glissant. Maj + clic droit glissé, ou l'outil Effacer (X) : supprimer toute une zone. Double clic droit : lâcher la machine en main.</span>
     <b>Annuler</b><span>Ctrl+Z annule la dernière pose, suppression, coupe ou collage. Ctrl+Y (ou Ctrl+Maj+Z) rétablit.</span><b>Barre rapide</b><span>1 à 0, F et G. Tab (ou Maj+Tab) passe d'une barre à l'autre : tu en as quatre. E ouvre l'inventaire complet, avec recherche, favoris et « Ranger la barre ».</span>
-    <b>Caméra</b><span>Glisser, ZQSD ou WASD, ou pousser la souris contre un bord de l'écran pour bouger, molette pour zoomer, B pour revenir au noyau.</span>
+    <b>Caméra</b><span>Glisser, ZQSD ou WASD pour bouger, molette pour zoomer, B pour revenir au noyau.</span>
     <b>R · T · P</b><span>Tourner · changer le sens du tourniquet (ou faire oublier un trieur survolé) · pipette.</span>
     <b>I · C</b><span>Détails de la mission · tableau des mélanges de couleurs.</span>
     <b>Copier · couper · coller</b><span>Ctrl + C (ou Maj + M) copie une zone, Ctrl + X la coupe (comme M), Ctrl + V colle à nouveau le dernier contenu. Pendant un déplacement, C le transforme en copie.</span>
@@ -1149,12 +1149,12 @@ const HK=['1','2','3','4','5','6','7','8','9','0','F','G'],HKC=['Digit1','Digit2
 /* arbres de fabrication des niveaux quantiques */
 const qQ=['condenser','@q'],qC=c=>['painter',qQ,'#'+c],qH=x=>['hgate',x],qE=(a,b)=>['entangler',a,b],qP=x=>['phase',x],qS=x=>['spectral',x],qSt=(a,b)=>['stacker',a,b];
 const LV0=[
- {k:'RuRuRuRu',n:25,un:['painter','trash'],tip:'Les carrés bruts se trouvent tout près du noyau. Pose plusieurs foreuses pour aller plus vite.'},
- {k:'RrRrRrRr',n:35,un:['cutter','fastbelt'],tip:'Fore du rouge sur un gisement coloré et envoie-le dans l\'entrée droite du teinturier, les carrés dans la gauche.'},
- {k:'CgCg----',n:45,un:['rotator','splitter'],tip:'Le massicot coupe la forme en deux : la moitié droite sort à droite. L\'autre moitié peut finir au broyeur. Peins avant ou après, au choix.'},
- {k:'--RbRb--',n:55,un:['stacker','tunnel'],tip:'Une moitié de carré bleue, tournée d\'un quart avec le tourniquet.'},
- {k:'CuCuRrRr',n:70,un:['mixer','silo','warehouse'],tip:'Le gerbeur assemble deux moitiés complémentaires : demi-cercle à droite, demi-carré rouge à gauche.'},
- {k:'RyRyRyRy',n:90,un:['sorter','catapult','stripper'],tip:'Rouge + vert dans le nuancier donne du jaune.'},
+ {k:'RuRuRuRu',n:25,un:['painter','trash','tunnel'],tip:'Les carrés bruts se trouvent tout près du noyau. Pose plusieurs foreuses pour aller plus vite.'},
+ {k:'RrRrRrRr',n:35,un:['cutter','rotator'],tip:'Fore du rouge sur un gisement coloré et envoie-le dans l\'entrée droite du teinturier, les carrés dans la gauche.'},
+ {k:'CgCg----',n:45,un:['stacker','splitter'],tip:'Le massicot coupe la forme en deux : la moitié droite sort à droite. L\'autre moitié peut finir au broyeur. Peins avant ou après, au choix.'},
+ {k:'--RbRb--',n:55,un:['silo','sorter'],tip:'Une moitié de carré bleue, tournée d\'un quart avec le tourniquet.'},
+ {k:'CuCuRrRr',n:70,un:['mixer','warehouse'],tip:'Le gerbeur assemble deux moitiés complémentaires : demi-cercle à droite, demi-carré rouge à gauche.'},
+ {k:'RyRyRyRy',n:90,un:['catapult','stripper','fastbelt'],tip:'Rouge + vert dans le nuancier donne du jaune.'},
  {k:'SbSbCuCu',n:110,un:['unstacker','portal'],tip:'Les épines sont un peu plus loin. La catapulte franchit les obstacles d\'un seul bond.'},
  {k:'CuCuCuCu:RrRrRrRr',n:160,un:['negative','superposer','observer'],tip:'Quand deux formes se chevauchent, le gerbeur pose la seconde en couche au-dessus.'},
  {k:'CuCuCuCu|RuRuRuRu',n:120,un:['inverter','mirror'],tip:'La superposition : un cercle et un carré dans le superposeur fusionnent en un état qui oscille entre les deux.'},
@@ -2029,7 +2029,7 @@ $('#gI').onclick=toggleGoal;$('#bCol').onclick=()=>openM($('#colm'));$('#mStat')
   let h='<table class="ctab"><tr><th>+</th>'+C.map(c=>'<th>'+sw(c)+'</th>').join('')+'</tr>';for(const a of C){h+='<tr><th>'+sw(a)+'</th>'+C.map(b=>'<td>'+sw(mix('#'+a,'#'+b)[1])+'</td>').join('')+'</tr>'}h+='</table>';
   h+='<div class="negs">'+[['r','c'],['g','p'],['b','y'],['w','u']].map(([a,b])=>`<div>${sw(a)} négatif ↔ ${sw(b)}</div>`).join('')+'</div>';
   h+='<div class="negs">'+[['r','g','y'],['r','b','p'],['g','b','c'],['y','b','w'],['r','c','w'],['g','p','w']].map(([a,b,c])=>`<div>${sw(a)} + ${sw(b)} = ${sw(c)}</div>`).join('')+'</div>';$('#colTab').innerHTML=h}
-const SETS=[['goalOpen','Détails de la mission toujours affichés','Sinon, clique le « i » du cadre ou appuie sur I.'],['labels','Étiquettes des gisements en vue éloignée',''],['hint','Barre d\'aide en bas de l\'écran','Elle devient transparente quand la souris passe dessus.'],['confirmClear','Confirmation avant de tout effacer',''],['edge','Se déplacer en poussant la souris contre un bord de l\'écran','Pratique quand tu tiens une machine, un portail ou une puce.'],['ords','Commandes affichées dans le cadre de mission',''],['muted','Couper le son','']];
+const SETS=[['goalOpen','Détails de la mission toujours affichés','Sinon, clique le « i » du cadre ou appuie sur I.'],['labels','Étiquettes des gisements en vue éloignée',''],['hint','Barre d\'aide en bas de l\'écran','Elle devient transparente quand la souris passe dessus.'],['confirmClear','Confirmation avant de tout effacer',''],['ords','Commandes affichées dans le cadre de mission',''],['muted','Couper le son','']];
 function openSettings(){const l=$('#setList');l.innerHTML='';{const QN={auto:'Automatique',high:'Élevée',low:'Économe'},m=SET.quality||'auto',b=document.createElement('button');b.className='btn tg on';
   b.innerHTML=`<div>Qualité des effets<br><small style="font:700 12px Courier Prime,monospace;color:var(--mute)">Automatique allège les animations dès que le jeu ralentit.</small></div><span>${QN[m]}</span>`;
   b.onclick=()=>{SET.quality={auto:'high',high:'low',low:'auto'}[m];saveSet();qT=0;if(SET.quality==='auto')Q=0;openSettings()};l.appendChild(b)}for(const[k,n,d,def]of[['musVol','Volume de la musique','Lo-fi d\'atelier en jeu, morceau à part dans le menu.',.45],['sfxVol','Volume des bruitages','',.8]]){const v=SET[k]??def,b=document.createElement('button');b.className='btn tg'+(v>0?' on':'');
@@ -2515,7 +2515,7 @@ function frameBody(now){const t0=performance.now();let dt=(now-lt)/1000;lt=now;i
     if(fly){fly.t=Math.min(1,fly.t+dt/.9);const e=fly.t<.5?4*fly.t**3:1-Math.pow(-2*fly.t+2,3)/2;cam.x=fly.x0+(fly.x1-fly.x0)*e;cam.y=fly.y0+(fly.y1-fly.y0)*e;cam.z=cam.tz=fly.z0+(fly.z1-fly.z0)*e;if(fly.t>=1)fly=null}
     else{if(mode!=='pan'&&mode!=='pinch'){cam.x+=vel.x*dt;cam.y+=vel.y*dt;if(!(kx||ky)){const f=Math.exp(-dt*5);vel.x*=f;vel.y*=f}}
       if(Math.abs(cam.z-cam.tz)>.001){const[wx,wy]=s2w(cam.ax,cam.ay);cam.z+=(cam.tz-cam.z)*(1-Math.exp(-dt*14));cam.x=wx-(cam.ax-W/2)/cam.z;cam.y=wy-(cam.ay-H/2)/cam.z}}
-    if(edge.on&&!edge.ui&&!openModal&&SET.edge!==false&&mode!=='pan'&&mode!=='pinch'){const M=22;let ex=0,ey=0;if(edge.x<M)ex=-(M-edge.x)/M;else if(edge.x>W-M)ex=(edge.x-(W-M))/M;if(edge.y<M)ey=-(M-edge.y)/M;else if(edge.y>H-M)ey=(edge.y-(H-M))/M;
+    if(false&&mode!=='pan'&&mode!=='pinch'){const M=22;let ex=0,ey=0;if(edge.x<M)ex=-(M-edge.x)/M;else if(edge.x>W-M)ex=(edge.x-(W-M))/M;if(edge.y<M)ey=-(M-edge.y)/M;else if(edge.y>H-M)ey=(edge.y-(H-M))/M;
       if(ex||ey){fly=null;const sp=(500+500*Math.max(Math.abs(ex),Math.abs(ey)))/cam.z;cam.x+=Math.max(-1,Math.min(1,ex))*sp*dt;cam.y+=Math.max(-1,Math.min(1,ey))*sp*dt}}
     if(ptr.in){const[wx,wy]=s2w(ptr.x,ptr.y);const tx=Math.floor(wx),ty=Math.floor(wy);if((tx!==ptr.tx||ty!==ptr.ty)&&(mode==='place'||mode==='del'||mode==='rect')){ptr.tx=tx;ptr.ty=ty;dragStep()}if(tx!==ptr.tx||ty!==ptr.ty){ptr.tx=tx;ptr.ty=ty;uiDirty=true;if(mode==='rect'&&rect){rect.x1=tx;rect.y1=ty}if(mode==='belt')updPath(keys.ShiftLeft||keys.ShiftRight)}}
     homeT+=dt;if(homeT>.2){homeT=0;const z=cam.z,sx=-cam.x*z+W/2,sy=-cam.y*z+H/2,off=sx<-z*2||sx>W+z*2||sy<-z*2||sy>H+z*2;$('#home').classList.toggle('off',!(off||z<20||(tuto&&TUTO[tuto.i].hl==='#home')))}}
