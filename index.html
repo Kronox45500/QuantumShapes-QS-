@@ -954,7 +954,7 @@ addEventListener('resize',resize);resize();
 const DX=[0,1,0,-1],DY=[-1,0,1,0],PI=Math.PI,TAU=PI*2,INK='#2b2118';
 const K=(x,y)=>(x+32768)*65536+(y+32768);
 const SP=0.5,IS=0.48;
-const COL={u:'#f3ece0',r:'#e8483b',g:'#3fb36b',b:'#3a7fd5',y:'#f2c230',p:'#9a5bd1',c:'#2cc1c7',w:'#ffffff'};
+const COL={u:'#d9c7a5',r:'#e8483b',g:'#3fb36b',b:'#3a7fd5',y:'#f2c230',p:'#9a5bd1',c:'#2cc1c7',w:'#ffffff'};
 const BITS={r:1,g:2,b:4,y:3,p:5,c:6,w:7},FROMB=['u','r','g','y','b','p','c','w'];
 const SNAME={Q:'quanton',X:'fantôme',C:'cercle',R:'carré',S:'épine',W:'rotor',V:'rotor inversé',L:'feuille',O:'anneau',K:'éclat'},SPL={Q:'quantons',X:'fantômes',C:'cercles',R:'carrés',S:'épines',W:'rotors',V:'rotors inversés',L:'feuilles',O:'anneaux',K:'éclats'},CNAME={u:'brut',r:'rouge',g:'vert',b:'bleu',y:'jaune',p:'violet',c:'cyan',w:'blanc'};
 function shade(h,a){const t=a<0?0:255,f=Math.abs(a),p=i=>parseInt(h.slice(i,i+2),16);return 'rgb('+[1,3,5].map(i=>Math.round(p(i)+(t-p(i))*f))+')'}
@@ -991,8 +991,8 @@ function quadP(c,t,R,i,cx,cy){const P=(x,y)=>{for(let j=0;j<i;j++){const u=x;x=-
   const M=(x,y)=>c.moveTo(...P(x*R,y*R)),Ln=(x,y)=>c.lineTo(...P(x*R,y*R)),Qc=(a,b,x,y)=>c.quadraticCurveTo(...P(a*R,b*R),...P(x*R,y*R));
   if(t==='R'){M(0,0);Ln(0,-.86);Ln(.5,-.86);Qc(.86,-.86,.86,-.5);Ln(.86,0);c.closePath();return}
   if(t==='S'){M(0,0);Ln(0,-.5);Qc(.34,-.42,.98,-.98);Qc(.42,-.34,.5,0);c.closePath();return}
-  if(t==='W'){M(0,0);Ln(0,-.96);Qc(.78,-.9,.94,-.28);Ln(.94,0);c.closePath();return}
-  if(t==='V'){M(0,0);Ln(.96,0);Qc(.9,-.78,.28,-.94);Ln(0,-.94);c.closePath();return}
+  if(t==='W'){M(0,0);Ln(0,-1);Qc(.95,-.72,.5,0);c.closePath();return}
+  if(t==='V'){M(0,0);Ln(1,0);Qc(.72,-.95,0,-.5);c.closePath();return}
   const pts=t==='R'?[[0,0],[0,-R*.86],[R*.86,-R*.86],[R*.86,0]]:t==='S'?[[0,0],[0,-R*.6],[R*.98,-R*.98],[R*.6,0]]:t==='V'?[[0,0],[R*.98,0],[R*.5,-R*.92],[0,-R*.92]]:t==='K'?[[0,0],[0,-R*.98],[R*.28,-R*.28],[R*.98,0]]:[[0,0],[0,-R*.98],[R*.92,-R*.5],[R*.92,0]];
   pts.forEach(([x,y],j)=>{const[a,b]=P(x,y);j?c.lineTo(a,b):c.moveTo(a,b)});c.closePath()}
 function drawRaw(c,k,cx,cy,size){
