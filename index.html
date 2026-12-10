@@ -556,6 +556,10 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
 .rf{font:400 20px var(--hand)}.rf img{border:0;border-radius:3px;box-shadow:0 0 0 1px #d8c6a0;background:#f6ecd5}
 .rsum span{border:1px solid #d3c09a;border-radius:3px;font:700 12px var(--type);background:#fffdf6}
 .rhd img{border:0;border-radius:4px;box-shadow:0 0 0 1px #d8c6a0,3px 4px 0 #e2d2ae;transform:rotate(-3deg)}
+.rhd img{flex:none;width:86px;height:86px;aspect-ratio:1;object-fit:contain}
+[data-rk]{flex-shrink:0;object-fit:contain}
+.modal:not(.show),.modal:not(.show) *{pointer-events:none!important}
+.modal:not(.show){visibility:hidden;transition:opacity .2s,visibility 0s .2s}.modal.show{visibility:visible;transition:opacity .2s}
 /* Déblocage de niveau */
 .uc b{font:400 20px var(--cut)}.uc span{font-size:16px}
 /* Couleurs */
