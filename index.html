@@ -2022,9 +2022,9 @@ function cachedIcon(t,s){s=s||84;const id=t+s;let c=iconCache.get(id);if(!c){c=t
 function assignHot(i,t){const j=hot.indexOf(t);if(j>=0&&j!==i)hot[j]=hot[i];hot[i]=t;buildBar();if(openModal&&openModal.id==='inv')renderInv();sfx('assign');const s=$$('#bar .slot')[i];if(s){s.animate([{transform:'translateY(-10px) scale(1.15)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.4)'})}}
 /* tri : une machine qu'on ne possède pas est remplacée par une machine possédée absente de la barre */
 const hotOrder=()=>CATS.flatMap(c=>c[2]);
-function fixHot(h,fill){const has=new Set(h.filter(t=>t&&unlocked.has(t)&&DEF[t])),others=new Set(hots.filter(x=>x!==h).flat()),ord=hotOrder();
+function fixHot(h,fill){const has=new Set(h.filter(t=>t&&unlocked.has(t)&&DEF[realType(t)])),others=new Set(hots.filter(x=>x!==h).flat()),ord=hotOrder();
   const pool=ord.filter(t=>unlocked.has(t)&&!has.has(t)).sort((a,b)=>(others.has(a)-others.has(b))||(ord.indexOf(a)-ord.indexOf(b)));
-  for(let i=0;i<12;i++){const t=h[i];if(t&&(!unlocked.has(t)||!DEF[t])){h[i]=pool.shift()||null;if(h[i])has.add(h[i])}}
+  for(let i=0;i<12;i++){const t=h[i];if(t&&(!unlocked.has(t)||!DEF[realType(t)])){h[i]=pool.shift()||null;if(h[i])has.add(h[i])}}
   if(fill)for(let i=0;i<12;i++)if(!h[i])h[i]=pool.shift()||null}
 function sortHot(){fixHot(hot,true);const ord=hotOrder(),L=hot.filter(Boolean).sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));hot.fill(null);L.forEach((t,i)=>hot[i]=t);buildBar();sfx('switch');toast('Barre '+(hotI+1)+' rangée')}
 function setHotPage(i){hotI=(i+HOTN)%HOTN;hot=hots[hotI];buildBar();const b=$('#bar');b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');sfx('flip');if(openModal&&openModal.id==='inv')renderInv()}
