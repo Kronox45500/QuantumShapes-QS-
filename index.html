@@ -137,13 +137,14 @@ body.tuto #goal{top:auto;bottom:118px}
 .slot.new::after{content:"!";position:absolute;top:-10px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--tomato);color:#fff;border:2px solid var(--ink);font:400 13px/16px 'Lilita One';text-align:center}
 .tools{display:flex;gap:4px;padding:6px}
 #bInv{position:relative}
+.slot.ur{width:52px}.slot.ur svg{width:30px;height:30px;margin:6px 0 4px}.slot.ur.off{opacity:.4}body.touch .slot.ur{display:none}
 #info.peek{opacity:.12}#info{transition:opacity .2s;font-size:13px;font-weight:800;padding:5px 14px;border-radius:12px;background:rgba(251,244,228,.92);border:2px solid var(--ink);text-align:center;max-width:min(760px,94vw);pointer-events:none}
 @media (max-width:760px){.slot{width:52px;height:64px}.slot .n{display:none}}
 </style>
 <div id="dock">
   <div id="info">Glisse pour te déplacer · molette pour zoomer</div>
   <div id="barw"><div id="hpg" class="panel" title="Changer de barre (Tab / Maj+Tab)"><button id="hpUp" aria-label="Barre précédente">▲</button><b id="hpN">1</b><button id="hpDn" aria-label="Barre suivante">▼</button></div><div id="bar" class="panel"></div>
-    <div class="tools panel"><button class="slot" id="bErase" aria-label="Effacer"><span class="k">X</span><canvas id="eraseIc" width="84" height="84"></canvas><span class="n">Effacer</span></button><button class="slot" id="bMove" aria-label="Déplacer"><span class="k">M</span><canvas id="moveIc" width="84" height="84"></canvas><span class="n">Déplacer</span></button><button class="slot" id="bChip" aria-label="Puces"><span class="k">V</span><canvas id="chipIc" width="84" height="84"></canvas><span class="n">Puces</span></button><button class="slot" id="bInv" aria-label="Inventaire"><span class="k">E</span><canvas id="invIc" width="84" height="84"></canvas><span class="n">Inventaire</span></button></div></div>
+    <div class="tools panel"><button class="slot ur" id="bUndo" aria-label="Annuler" title="Annuler (Ctrl+Z)"><span class="k">Ctrl Z</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="n">Annuler</span></button><button class="slot ur" id="bRedo" aria-label="Rétablir" title="Rétablir (Ctrl+Y)"><span class="k">Ctrl Y</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span class="n">Rétablir</span></button><button class="slot" id="bErase" aria-label="Effacer"><span class="k">X</span><canvas id="eraseIc" width="84" height="84"></canvas><span class="n">Effacer</span></button><button class="slot" id="bMove" aria-label="Déplacer"><span class="k">M</span><canvas id="moveIc" width="84" height="84"></canvas><span class="n">Déplacer</span></button><button class="slot" id="bChip" aria-label="Puces"><span class="k">V</span><canvas id="chipIc" width="84" height="84"></canvas><span class="n">Puces</span></button><button class="slot" id="bInv" aria-label="Inventaire"><span class="k">E</span><canvas id="invIc" width="84" height="84"></canvas><span class="n">Inventaire</span></button></div></div>
 </div>
 <div id="toast" class="panel"></div>
 <div id="saveInd" class="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span id="saveTx">Sauvegarde automatique</span></div>
@@ -785,7 +786,7 @@ textarea{font:13px/1.45 var(--type);background:#fffdf6 repeating-linear-gradient
 <div class="modal" id="cf"><div class="card panel" style="width:min(440px,100%)">
   <h2 id="cfT">Supprimer ?</h2><p id="cfP"></p>
   <label class="chk hide" id="cfChkL"><input type="checkbox" id="cfChk"> Ne plus me demander</label>
-  <div class="row" style="justify-content:center"><button class="btn" data-close>Annuler</button><button class="btn" id="cfGo" style="background:var(--tomato);color:#fff">Supprimer</button></div>
+  <div class="row" style="justify-content:center"><button class="btn" data-close>Annuler</button><button class="btn hide" id="cfAlt">Sauf les entrepôts</button><button class="btn" id="cfGo" style="background:var(--tomato);color:#fff">Supprimer</button></div>
 </div></div>
 <div class="modal" id="colm"><div class="card panel wide">
   <h2>Mélanges de couleurs</h2>
@@ -1821,9 +1822,14 @@ function rectEnts(){if(!rect)return[];const a=Math.min(rect.x0,rect.x1),b=Math.m
 function twins(list){const set=new Set(list);for(const e of list)if(e.type==='portal')for(const o of ents)if(o!==e&&o.type==='portal'&&o.ch===e.ch&&!set.has(o)){set.add(o);beams.push({x0:e.x+.5,y0:e.y+.5,x1:o.x+.5,y1:o.y+.5,t:0})}return [...set]}
 function delMany(list){list=twins(list);let n=0;WM.st.erased+=list.length;GLB.erased+=list.length;for(const e of list){del(e);if(n++<60)burst(e.x+.5,e.y+.5,4,['#cbb994','#ef5b3c'],2.6,.5,'d')}
   if(list.length){sfx('erase_zone');if(tuto)tuto.f.del=1}return list.length}
-function clearAll(){const n=delMany(ents.filter(e=>e.type!=='hub'));ring(0,0,'#ef5b3c',2,30,1);toast(n?n+' machines effacées':'Rien à effacer')}
-function askClearAll(){if(!SET.confirmClear){closeModal();clearAll();return}
-  $('#cfT').textContent='Tout effacer ?';$('#cfP').textContent='Toutes les machines et tous les tapis de ce monde vont disparaître. Le noyau, ta progression et ton stock restent.';
+function clearAll(keepWh){const n=delMany(ents.filter(e=>e.type!=='hub'&&!(keepWh&&e.type==='warehouse')));ring(0,0,'#ef5b3c',2,30,1);toast(n?n+' machines effacées'+(keepWh?', entrepôts gardés':''):'Rien à effacer')}
+const whInfo=l=>{const w=l.filter(e=>e.type==='warehouse'),f=w.reduce((a,e)=>a+(e.total|0),0);return {n:w.length,f,txt:w.length+' entrepôt'+(w.length>1?'s':'')+(f?' avec '+fmtN(f)+' forme'+(f>1?'s':'')+' rangée'+(f>1?'s':'')+' dedans':' (vide'+(w.length>1?'s':'')+')')}};
+function eraseAsk(l){const W=whInfo(l);if(!W.n){delMany(l);return}
+  $('#cfT').textContent='Effacer la zone ?';$('#cfP').textContent='Ta sélection contient '+W.txt+'. Si tu les effaces, '+(W.f?'les formes rangées sont perdues.':'il faudra les reposer.');
+  $('#cfChkL').classList.add('hide');$('#cfGo').textContent='Tout effacer';$('#cfAlt').classList.remove('hide');
+  $('#cfGo').onclick=()=>{closeModal();delMany(l)};$('#cfAlt').onclick=()=>{closeModal();const r=l.filter(e=>e.type!=='warehouse');if(r.length)delMany(r);toast(r.length?r.length+' machines effacées, entrepôts gardés':'Seuls des entrepôts étaient sélectionnés')};openM($('#cf'))}
+function askClearAll(){const W=whInfo(ents);if(!SET.confirmClear&&!W.n){closeModal();clearAll();return}
+  $('#cfT').textContent='Tout effacer ?';$('#cfP').textContent='Toutes les machines et tous les tapis de ce monde vont disparaître. Le noyau, ta progression et ton stock restent.'+(W.n?' Attention : tu as '+W.txt+'.':'');if(W.n){$('#cfAlt').classList.remove('hide');$('#cfAlt').onclick=()=>{closeModal();clearAll(true)}}
   $('#cfChkL').classList.remove('hide');$('#cfChk').checked=false;$('#cfGo').textContent='Tout effacer';
   $('#cfGo').onclick=()=>{if($('#cfChk').checked){SET.confirmClear=false;saveSet()}closeModal();clearAll()};openM($('#cf'))}
 
@@ -1903,7 +1909,7 @@ function dragStep(){if(mode==='rect'&&rect){rect.x1=ptr.tx;rect.y1=ptr.ty}
       doPlace(nx,ny,d,false);dragSet.add(K(nx,ny))});
     else stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny)=>doPlace(nx,ny,rotSel,false))}
   else if(mode==='del')stepTo(ptr.tx,ptr.ty,(lx,ly,nx,ny)=>delAt(nx,ny))}
-function endPtr(e){touches.delete(e.pointerId);if(lp){clearTimeout(lp.t);lp=null}if(mode==='pan'&&downAt&&downAt[4]===0&&!tool&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<6){const o=at(downAt[2],downAt[3]);if(o&&o.type==='warehouse'){mode=null;downAt=null;vel.x=vel.y=0;openWarehouse(o);return}if(o&&(o.type==='gate'||o.type==='clock'||o.type==='valve'||o.type==='detector')){mode=null;downAt=null;vel.x=vel.y=0;openSig(o);return}}downAt=null;if(mode==='belt'){commitBelts();mode=null;return}if(mode==='rect'&&rect){const l=rectEnts();if(rect.kind==='copy'){rect=null;mode=null;if(l.length)startCopy(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='move'){rect=null;mode=null;if(l.length)startMove(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='chip'){rect=null;tool=null;buildBar();if(l.length)makeChip(l);else toast('Aucune machine dans cette zone')}else if(l.length>0)delMany(l);rect=null}
+function endPtr(e){touches.delete(e.pointerId);if(lp){clearTimeout(lp.t);lp=null}if(mode==='pan'&&downAt&&downAt[4]===0&&!tool&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<6){const o=at(downAt[2],downAt[3]);if(o&&o.type==='warehouse'){mode=null;downAt=null;vel.x=vel.y=0;openWarehouse(o);return}if(o&&(o.type==='gate'||o.type==='clock'||o.type==='valve'||o.type==='detector')){mode=null;downAt=null;vel.x=vel.y=0;openSig(o);return}}downAt=null;if(mode==='belt'){commitBelts();mode=null;return}if(mode==='rect'&&rect){const l=rectEnts();if(rect.kind==='copy'){rect=null;mode=null;if(l.length)startCopy(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='move'){rect=null;mode=null;if(l.length)startMove(l);else{tool=null;buildBar();toast('Aucune machine dans cette zone')}return}if(rect.kind==='chip'){rect=null;tool=null;buildBar();if(l.length)makeChip(l);else toast('Aucune machine dans cette zone')}else if(l.length>0)eraseAsk(l);rect=null}
   if(mode==='pan'&&performance.now()-lastPan>80){vel.x=vel.y=0}if(touches.size<2)pinch=null;if(mode==='pinch'&&touches.size)return;mode=null;uiDirty=true}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('pointerleave',()=>{if(!mode)ptr.in=false});
@@ -1945,7 +1951,7 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')&&e.k
   if(!playing)return;
   if(e.code===kc('pan')){keys.Space=true;e.preventDefault();return}
   keys[e.code]=true;
-  if(e.ctrlKey||e.metaKey){if(e.code==='KeyZ'&&!e.shiftKey){e.preventDefault();undo();return}if(e.code==='KeyY'||(e.code==='KeyZ'&&e.shiftKey)){e.preventDefault();redo();return}
+  if(e.ctrlKey||e.metaKey){const kk=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():e.code.replace('Key','').toLowerCase();if(kk==='z'&&!e.shiftKey){e.preventDefault();undo();return}if(kk==='y'||(kk==='z'&&e.shiftKey)){e.preventDefault();redo();return}
     if(e.code==='KeyC'){e.preventDefault();if(tool==='move')moveToCopy();else{setTool('copysel');if(tool==='copysel')toast('Copier : glisse un rectangle autour des machines')}return}
     if(e.code==='KeyX'){e.preventDefault();if(tool!=='move'){setTool('movesel');if(tool==='movesel')toast('Couper : glisse un rectangle autour des machines')}return}
     if(e.code==='KeyV'){e.preventDefault();holdClip();return}}
@@ -1999,7 +2005,7 @@ addEventListener('pointerdown',e=>{if($('#ctxm').classList.contains('show')&&!e.
 $('#tpRot').onclick=()=>{rotSel=(rotSel+1)%4;sfx('rotate');buzz();if(!tool)toast('Appui long sur une machine posée pour la tourner')};
 $('#tpVar').onclick=()=>{doVariant()};
 $('#tpPick').onclick=()=>{tPick=!tPick;$('#tpPick').classList.toggle('on',tPick);if(tPick){tool=null;buildBar();toast('Touche une machine pour prendre la même')}};
-$('#tpUndo').onclick=()=>undo();$('#tpRedo').onclick=()=>redo();
+$('#tpUndo').onclick=()=>undo();$('#bUndo').onclick=()=>undo();$('#bRedo').onclick=()=>redo();$('#tpRedo').onclick=()=>redo();
 $('#tpDrop').onclick=()=>{tool=null;mode=null;bpath=null;buildBar();sfx('drop_tool')};
 function tpadSync(){const d=$('#tpDrop');if(d)d.classList.toggle('hide',!tool);const v=$('#tpVar');if(v)v.classList.toggle('hide',!(tool&&(VARN[realType(tool)]||isBelt(tool))))}
 /* ================= interface ================= */
@@ -2068,7 +2074,7 @@ function renderInv(){const srt=SET.invSort||'cat',hide=!!SET.invHide;$('#iSort')
 $('#iSearch').oninput=renderInv;$('#iSortBar').onclick=()=>{sortHot();renderInv()};$('#iSort').onchange=e=>{SET.invSort=e.target.value;saveSet();renderInv()};$('#iHide').onchange=e=>{SET.invHide=e.target.checked;saveSet();renderInv()};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2300)}
 function openM(m){if(openModal)closeModal();openModal=m;m.classList.add('show');if(m.id==='upm')renderUp();setTimeout(()=>{const f=m.id==='inv'?m.querySelector('.icard'):m.querySelector('input:not([type=checkbox]),.btn.main,[data-close]');f&&f.focus()},60)}
-function closeModal(){if(!openModal)return;const m=openModal;m.classList.remove('show');openModal=null;if(m.id==='pm')paused=false;if(m.id==='inv'){document.body.classList.remove('inv');hoverCard=null}}
+function closeModal(){if(!openModal)return;const m=openModal;if(m.id==='cf')$('#cfAlt').classList.add('hide');m.classList.remove('show');openModal=null;if(m.id==='pm')paused=false;if(m.id==='inv'){document.body.classList.remove('inv');hoverCard=null}}
 $$('[data-close]').forEach(b=>b.onclick=closeModal);
 $$('.modal').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m)closeModal()}));
 const DOC={belt:['Le tapis transporte les formes de case en case, dans le sens de sa flèche. Maintiens le clic et glisse : le tracé suit ta souris et prend les virages tout seul.','Passer sur un tapis existant le raccorde sans le casser. T change de type : normal, rapide ou fusionneur.'],
@@ -2560,7 +2566,7 @@ function loadEnts(list){
     const e=mk(t==='belt'&&v?'fastbelt':t,x,y,r);e.born=-9;if(t!=='belt')e.v=v||0;if(t==='tunnel'||t==='portal')e.mode=m?'out':'in';if(t==='portal')e.ch=ch||0;
     if(t==='sorter'&&typeof ex==='string')e.filter=ex;if(t==='silo'&&Array.isArray(ex)){e.key=ex[0];e.n=ex[1]|0}if(t==='warehouse'&&ex&&typeof ex==='object'){if(ex.o)e.outMode=String(ex.o);if(ex.n)e.name=String(ex.n).slice(0,30);if(ex.s){e.store=Object.assign({},ex.s);e.total=Object.values(e.store).reduce((a,b)=>a+(b|0),0)}}if((t==='gate'||t==='clock')&&ex&&typeof ex==='object')e.cfg=Object.assign(e.cfg||{},ex);add(e)}}
 function undoReset(){UNDO.length=REDO.length=0;undoPre=null}
-function undoTick(dt){undoAcc+=dt;if(undoAcc<.25)return;undoAcc=0;if(undoPre&&!pDown&&mode!=='belt'&&tool!=='move'){UNDO.push(undoPre);if(UNDO.length>80)UNDO.shift();REDO.length=0;undoPre=null}}
+function undoTick(dt){undoAcc+=dt;if(undoAcc<.25)return;undoAcc=0;const bu=$('#bUndo'),br=$('#bRedo');if(bu){bu.classList.toggle('off',!UNDO.length&&!undoPre);br.classList.toggle('off',!REDO.length)}if(undoPre&&!pDown&&mode!=='belt'&&tool!=='move'){UNDO.push(undoPre);if(UNDO.length>80)UNDO.shift();REDO.length=0;undoPre=null}}
 function undoRestore(list){undoBusy=true;const key=r=>r.slice(0,7).join('|'),want=new Map();for(const r of list){const k=key(r);want.set(k,(want.get(k)||[]).concat([r]))}
   for(const e of ents.slice()){if(e.type==='hub')continue;const k=key(entRec(e)),w=want.get(k);if(w&&w.length){w.pop();if(!w.length)want.delete(k)}else del(e)}
   const rest=[];for(const w of want.values())rest.push(...w);loadEnts(rest);dirty=true;undoBusy=false;undoPre=null}
