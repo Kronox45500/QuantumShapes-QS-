@@ -1860,8 +1860,7 @@ cv.addEventListener('pointerdown',e=>{if(!playing)return;try{cv.setPointerCaptur
   if(e.button===2&&tool==='paste'){tool=null;curChip=null;buildBar();return}
   if(e.button===0&&tool==='movesel'){mode='rect';rect={x0:ptr.tx,y0:ptr.ty,x1:ptr.tx,y1:ptr.ty,kind:'move'};return}
   if(e.button===0&&tool==='move'){pasteChip();return}
-  if(e.button===0&&isBelt(tool)){mode='place';last=[ptr.tx,ptr.ty];dragSet=new Set();const ex=at(ptr.tx,ptr.ty);
-    if(!ex){doPlace(ptr.tx,ptr.ty,rotSel,true);dragSet.add(K(ptr.tx,ptr.ty))}else if(ex.type==='belt'&&(ex.out===false||realType(tool)==='belt'&&ex.fast!==(tool==='fastbelt'))){dragSet.add(K(ptr.tx,ptr.ty));if(ex.fast!==(tool==='fastbelt')){ex.fast=tool==='fastbelt';dirty=true}}return}
+  if(e.button===0&&isBelt(tool)){mode='belt';bpath=[[ptr.tx,ptr.ty]];sfx('tick',.9,.5);return}
   if(e.button===0&&tool){mode='place';last=[ptr.tx,ptr.ty];doPlace(ptr.tx,ptr.ty,rotSel,true)}});
 cv.addEventListener('mousedown',e=>{if(e.button===2&&mode==='belt'){bpath=null;mode=null;sfx('belt_cancel');toast('Tracé annulé')}});
 let bpath=null,bpLast=0,dragSet=new Set();
@@ -2203,7 +2202,7 @@ function updUI(){const g=goalOf(level);fillOrders();updOrders();$('#starN').text
   else if(tool==='move'&&curChip&&!hoverSlot)info='Déplacement de '+curChip.n+' machine'+(curChip.n>1?'s':'')+' — clic pour les reposer · R pour tourner · clic droit ou Échap pour tout remettre en place · C pour copier au lieu de déplacer';
   else if(tool==='chip'&&curChip&&!hoverSlot)info='Puce « '+curChip.name+' » — clic pour la poser, autant de fois que tu veux · R pour tourner · Échap pour arrêter';
   else if(tool==='chipsel'&&!hoverSlot)info='Nouvelle puce — glisse un rectangle autour des machines à enregistrer · Échap pour annuler';
-  else if(hs){info=INFO[hs][0]+' — '+INFO[hs][1];if((isBelt(tool)||tool==='merger')&&!hoverSlot)info=INFO[tool][0]+(tool==='merger'?' — jusqu\'à 3 entrées vers 1 sortie · R pour tourner':' — maintiens et glisse : le tracé suit ta souris · passer sur un tapis existant le raccorde sans le casser')+' · T : tapis, rapide ou fusionneur';else if(tool&&tool!=='erase'&&!hoverSlot)info+=' · R pour tourner · double clic droit pour lâcher';if(hs==='erase')info+=' Maj + clic droit glissé marche aussi.'}
+  else if(hs){info=INFO[hs][0]+' — '+INFO[hs][1];if((isBelt(tool)||tool==='merger')&&!hoverSlot)info=INFO[tool][0]+(tool==='merger'?' — jusqu\'à 3 entrées vers 1 sortie · R pour tourner':(isTouch()?' — glisse le doigt : l\'aperçu suit, lève-le pour poser':' — maintiens et glisse : l\'aperçu suit ta souris, relâche pour poser · Maj : tracé en L · clic droit ou Échap : annuler le tracé'))+' · T : tapis, rapide ou fusionneur';else if(tool&&tool!=='erase'&&!hoverSlot)info+=' · R pour tourner · double clic droit pour lâcher';if(hs==='erase')info+=' Maj + clic droit glissé marche aussi.'}
   else{const e=ptr.in&&at(ptr.tx,ptr.ty),r=ptr.in&&resAt(ptr.tx,ptr.ty);
     if(e&&e.type==='hub')info='Noyau — reçoit les formes de tous les côtés. Livre la forme demandée pour progresser.';
     else if(e){const t=toolOf(e);info=INFO[t][0]+((e.type==='tunnel'||e.type==='portal')?(e.mode==='in'?(e.type==='portal'?' émetteur':' (entrée)')+(e.link?'':', sans jumeau'):(e.type==='portal'?' récepteur':' (sortie)')):'')+(e.type==='silo'?' · '+e.n+' / '+siloCap():'')+(e.type==='warehouse'?' « '+e.name+' » · '+e.total+' / '+whCap()+' · clic pour ouvrir':'')+(e.type==='catapult'&&!e.tgt?' · aucune cible devant':'')+' · P pour copier · clic droit pour supprimer'}
